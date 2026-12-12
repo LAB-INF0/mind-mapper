@@ -43,6 +43,13 @@ def test_blocs_retires_proprement():
     tout = plan_infra.build(TOUS, "fr")
     assert {"node": "r1", "depends_on": "m9"} in tout["dependencies"]
     assert {"node": "v1", "depends_on": "s5"} in tout["dependencies"]
+    # Audit avant toute action : la conception attend le rapport d'audit
+    assert {"node": "d1", "depends_on": "u5"} in tout["dependencies"]
+    liaisons = next(n for n in tout["nodes"] if n["ref"] == "u3")
+    assert any("IPsec" in it["label"] for it in liaisons["checklist"])
+    assert any("MPLS" in it["label"] for it in liaisons["checklist"])
+    # Le jour J, la décision attend le contrôle des liaisons
+    assert {"node": "j8", "depends_on": "v4"} in tout["dependencies"]
     raci = next(n for n in tout["nodes"] if n["ref"] == "c2")
     assert raci["checklist_columns"][0] == "Activité" and len(raci["checklist"][0]["cells"]) == 5
 
@@ -150,7 +157,7 @@ async def test_deroule_sans_alerte(ctx, blocks):
     )
     assert r.status_code == 201, r.text
     s = (await tech.get(f"/api/projects/{r.json()['id']}/schedule")).json()
-    assert s["warnings"] == [] and s["overrun_min"] == 0
+    assert s["warnings"] == [] and s["overrun_min"] == 0, s["late"]
     items = {i["id"]: i for i in s["items"]}
     chemin = [items[i]["title"] for i in s["critical_path"]]
     assert chemin[0] == "Go / no-go" and "Décision : on garde la nouvelle configuration" in chemin
