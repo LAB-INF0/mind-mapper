@@ -22,6 +22,7 @@
 - [Rapports planifiés](Rapports-planifiés)
 - [Agenda](Agenda)
 - [Rapport et modèles](Rapport-et-modèles)
+- [Plan de migration infra](Plan-de-migration-infra)
 - [Recette](Recette)
 - [Portail client](Portail-client)
 - [Demandes de changement](Demandes-de-changement)

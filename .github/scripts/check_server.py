@@ -80,7 +80,7 @@ def wait_done():
 
 
 def make(cn, names, issuer=None, ca=False):
-    key = ec.generate_private_key(ec.SECP256R1())
+    key = ec.generate_private_key(ec.SECP384R1())
     now = datetime.now(UTC)
     subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn)])
     b = (

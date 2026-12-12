@@ -658,6 +658,9 @@ export interface Template {
   has_schedule: boolean; tasks: number; checklist_items: number; dependencies: number; people: number; plans: number;
   mappings: number; deliverables: number;
 }
+/** Modèle fourni avec l'application, avec ses blocs au choix. */
+export interface BuiltinBlock { key: string; label: string; description: string; tasks: number; default: boolean }
+export interface BuiltinTemplate { key: string; name: string; description: string; base_tasks: number; blocks: BuiltinBlock[] }
 export interface TemplateCheck {
   name: string; name_taken: boolean; description: string | null; tasks: number; checklist_items: number;
   dependencies: number; people: number; plans: number; mappings: number; deliverables: number;
@@ -1032,6 +1035,11 @@ export const api = {
   useTemplate: (id: string, body: { code: string; title: string; window_start: string | null }) =>
     call<ImportSummary>("POST", `/templates/${id}/use`, body),
   exportTemplate: (id: string) => downloadFile(`/templates/${id}/export`, "modele.json"),
+  builtinTemplates: () => call<BuiltinTemplate[]>("GET", "/templates/builtin"),
+  useBuiltin: (key: string, body: { code: string; title: string; window_start: string | null; blocks: string[] }) =>
+    call<ImportSummary>("POST", `/templates/builtin/${key}/use`, body),
+  saveBuiltin: (key: string, body: { name: string; description: string | null; blocks: string[] }) =>
+    call<Template>("POST", `/templates/builtin/${key}/save`, body),
   importTemplate,
   exportProject: downloadExport,
   importProject,

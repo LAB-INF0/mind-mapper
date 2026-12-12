@@ -757,6 +757,7 @@ ul.journal{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14p
 /* Bibliothèque de modèles */
 .tpl-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
 .tpl{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);background:var(--raised)}
+.tpl-blocks{display:grid;gap:var(--s2)}.tpl-blocks label.inline{align-items:flex-start;gap:var(--s2)}.tpl-blocks input{margin-top:3px}
 .tpl-use{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--line)}
 
 /* Onglet RADIUS : un cadre par serveur, valeurs d'attributs longues coupées */

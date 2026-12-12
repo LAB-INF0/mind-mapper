@@ -746,6 +746,19 @@ async function zoomOn(p, t, steps) {
     await a.ctx.close();
   }
 
+  if (!only || only === 'modele-infra') {
+    // Modèle fourni avec ses blocs : on décoche la DMZ pour montrer le choix, rien n'est créé.
+    const { ctx, p } = await session(b, 'camille.durand@demo.fr');
+    await p.click('nav.tabs >> text=Modèles'); await p.waitForTimeout(800);
+    const card = p.locator('section[aria-label="Modèles fournis"]');
+    await card.locator('label:has-text("Exposition de serveurs") input').uncheck();
+    await card.locator('text=Créer une intervention').click(); await p.waitForTimeout(400);
+    await card.locator('input[name=code]').fill('LYO-MIG');
+    await card.scrollIntoViewIfNeeded();
+    await card.screenshot({ path: OUT + 'modele-infra.png' });
+    await ctx.close();
+  }
+
   if (!only || only === 'gif') {
     const { ctx, p } = await session(b, 'camille.durand@demo.fr', {
       viewport: { width: 1440, height: 810 },

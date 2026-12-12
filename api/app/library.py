@@ -25,6 +25,8 @@ VERSION = 1
 
 # Champs propres au modèle, ajoutés au format d'export (ignorés par transfer.parse).
 OFFSET = "offset_minutes"
+# Début prévu de la tâche, en minutes par rapport au début de la fenêtre (négatif : préparation).
+START = "start_offset_minutes"
 
 
 def _dt(value: Any) -> datetime | None:
@@ -63,6 +65,12 @@ def from_export(data: dict[str, Any], *, include_people: bool, include_addressin
             "status": "a_faire",
             "due_at": None,
             "is_key_point": n.get("is_key_point", False),
+            # Planning : durée, retour arrière et point de non-retour servent tels quels au prochain chantier.
+            **{
+                k: n[k]
+                for k in ("weight", "duration_min", "rollback_plan", "rollback_min", "is_no_return", "moscow", "color")
+                if n.get(k) is not None
+            },
             "x": n.get("x"),
             "y": n.get("y"),
             "assignees": n.get("assignees", []) if include_people else [],
@@ -83,9 +91,14 @@ def from_export(data: dict[str, Any], *, include_people: bool, include_addressin
         offset = _minutes(start, _dt(n.get("due_at")))
         if offset is not None:
             node[OFFSET] = offset
+        begin = _minutes(start, _dt(n.get("start_at")))
+        if begin is not None:
+            node[START] = begin
         nodes.append(node)
 
     people = src.get("people", []) if include_people else []
+    entries = [e for e in src.get("entries", []) if e.get("kind") != "changement"]
+    kept = {e.get("ref") for e in entries}
     out: dict[str, Any] = {
         "format": transfer.FORMAT,
         "version": transfer.VERSION,
@@ -119,6 +132,16 @@ def from_export(data: dict[str, Any], *, include_people: bool, include_addressin
         ],
         "incidents": [],
         "report": None,
+        # Registres : risques (rouverts) et parties prenantes resservent ; les changements, eux,
+        # appartiennent à l'intervention d'origine.
+        "entries": [
+            {
+                **e,
+                "links": [x for x in e.get("links", []) if x in kept],
+                **({"state": "ouvert"} if e.get("kind") == "risque" else {}),
+            }
+            for e in entries
+        ],
     }
     return out
 
@@ -143,6 +166,7 @@ def instantiate(content: dict[str, Any], *, code: str, title: str, window_start:
         if not isinstance(n, dict):
             continue
         n["due_at"] = shifted(n.pop(OFFSET, None))
+        n["start_at"] = shifted(n.pop(START, None))
     return data
 
 
