@@ -42,6 +42,7 @@ A step-by-step assistant picks the account, sets a generated or typed password (
 | [Rapports planifiés](Rapports-planifiés) | scheduled reports by email, Teams or webhook, with the steering files attached |
 | [Agenda](Agenda) | subscribe Outlook or Google Calendar to your tasks or to an intervention |
 | [Rapport et modèles](Rapport-et-modèles) | PDF report and template library |
+| [Plan de migration infra](Plan-de-migration-infra) | Built-in infrastructure migration, move or integration plan |
 | [Couleurs](Couleurs) | colour coding of phases, tasks and interventions, shown in every view and export |
 | [Recette](Recette) | acceptance sign-off for a task, a phase or the whole intervention, reserves to lift, PDF acceptance record |
 | [Portail client](Portail-client) | client portal: read-only page per guest with progress, milestones, published documents, and acceptance sign-off |

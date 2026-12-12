@@ -3175,4 +3175,13 @@ export const EN: Record<string, string> = {
   "Identité confirmée pour une action sensible": "Identity confirmed for a sensitive action",
   "Connexion par mot de passe refusée (clé d'accès exigée)": "Password sign-in refused (passkey required)",
   "utilisée le {date}": "used on {date}",
+  "Modèles fournis": "Built-in templates",
+  "fourni avec Mind Mapper": "built into Mind Mapper",
+  "Blocs à inclure": "Blocks to include",
+  "Le socle est toujours là : cadrage et RACI, état initial, conception, préparation, jour J, contrôles, tests, recette et support après intervention.": "The core is always there: scoping and RACI, current state, design, preparation, D-day, checks, tests, acceptance and post-intervention support.",
+  "{n} tâche(s) au total": "{n} task(s) in total",
+  "Nom du modèle dans la bibliothèque :": "Template name in the library:",
+  "Ajouter une copie à la bibliothèque, pour l'adapter aux habitudes de l'équipe": "Add a copy to the library to adapt it to the team's habits",
+  "Copier dans la bibliothèque": "Copy to the library",
+  "Avec une date de début, la préparation se place dans les semaines d'avant et le suivi dans les semaines d'après. La fenêtre est calculée d'après les blocs cochés.": "With a start date, preparation lands in the weeks before and follow-up in the weeks after. The window is sized from the ticked blocks.",
 };

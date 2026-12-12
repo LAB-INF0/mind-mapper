@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ChangeEvent, type FormEvent, useState } from "react";
-import { api, ApiError, type Project, type Template, type TemplateCheck } from "../api";
-import { fmtDate, t } from "../i18n";
+import { api, ApiError, type BuiltinTemplate, type Project, type Template, type TemplateCheck } from "../api";
+import { fmtDate, lang, t } from "../i18n";
 
 const MAX = 20 * 1024 * 1024;
 
@@ -105,8 +105,11 @@ export function TemplateLibrary({ onCreated, compact = false }: { onCreated: (id
   }
 
   const rows = list.data ?? [];
-  if (compact && list.isSuccess && rows.length === 0) return null;
+  const builtin = <BuiltinTemplates compact={compact} onCreated={onCreated} />;
+  if (compact && list.isSuccess && rows.length === 0) return builtin;
   return (
+    <>
+    {builtin}
     <section className="card stackv" aria-label={t("Bibliothèque de modèles")}>
       <strong>{compact ? t("Partir d'un modèle") : t("Bibliothèque de modèles")}</strong>
       {message && <p className="err" role="alert">{message}</p>}
@@ -155,6 +158,102 @@ export function TemplateLibrary({ onCreated, compact = false }: { onCreated: (id
         ))}
       </ul>
     </section>
+    </>
+  );
+}
+
+/** Modèles fournis avec l'application : on coche les blocs utiles avant de créer l'intervention. */
+function BuiltinTemplates({ onCreated, compact }: { onCreated: (id: string) => void; compact: boolean }) {
+  const list = useQuery({ queryKey: ["templates-builtin", lang()], queryFn: api.builtinTemplates, staleTime: 5 * 60_000 });
+  if (!list.data?.length) return null;
+  return (
+    <section className="card stackv" aria-label={t("Modèles fournis")}>
+      <strong>{t("Modèles fournis")}</strong>
+      <ul className="tpl-list">
+        {list.data.map((m) => <BuiltinCard key={m.key} model={m} compact={compact} onCreated={onCreated} />)}
+      </ul>
+    </section>
+  );
+}
+
+function BuiltinCard({ model, compact, onCreated }: { model: BuiltinTemplate; compact: boolean; onCreated: (id: string) => void }) {
+  const qc = useQueryClient();
+  const [blocks, setBlocks] = useState<string[]>(() => model.blocks.filter((b) => b.default).map((b) => b.key));
+  const [using, setUsing] = useState(false);
+  const [saved, setSaved] = useState("");
+  const tasks = model.base_tasks + model.blocks.filter((b) => blocks.includes(b.key)).reduce((n, b) => n + b.tasks, 0);
+  const use = useMutation({
+    mutationFn: (body: { code: string; title: string; window_start: string | null }) => api.useBuiltin(model.key, { ...body, blocks }),
+    onSuccess: async (r) => { await qc.invalidateQueries({ queryKey: ["projects"] }); if (r.id) { setUsing(false); onCreated(r.id); } },
+  });
+  const save = useMutation({
+    mutationFn: (name: string) => api.saveBuiltin(model.key, { name, description: model.description, blocks }),
+    onSuccess: (tpl) => { qc.invalidateQueries({ queryKey: ["templates"] }); setSaved(tpl.name); },
+  });
+  function toggle(key: string, on: boolean) {
+    setBlocks((cur) => (on ? [...cur, key] : cur.filter((k) => k !== key)));
+  }
+  function askSave() {
+    const name = window.prompt(t("Nom du modèle dans la bibliothèque :"), model.name);
+    if (name === null || name.trim().length < 2) return;
+    setSaved("");
+    save.mutate(name.trim());
+  }
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const start = String(f.get("start") ?? "");
+    use.mutate({
+      code: String(f.get("code")).trim(),
+      title: String(f.get("title")).trim(),
+      window_start: start ? new Date(start).toISOString() : null,
+    });
+  }
+  return (
+    <li className="tpl">
+      <div className="stackv">
+        <div>
+          <b>{model.name}</b> <span className="kindtag">· {t("fourni avec Mind Mapper")}</span>
+          <div className="note">{model.description}</div>
+        </div>
+        <fieldset className="plain tpl-blocks">
+          <legend>{t("Blocs à inclure")}</legend>
+          <p className="note small">{t("Le socle est toujours là : cadrage et RACI, état initial, conception, préparation, jour J, contrôles, tests, recette et support après intervention.")}</p>
+          {model.blocks.map((b) => (
+            <label key={b.key} className="inline">
+              <input type="checkbox" checked={blocks.includes(b.key)} onChange={(e) => toggle(b.key, e.target.checked)} />
+              <span><b>{b.label}</b> <span className="note small">({t("{n} tâche(s)", { n: b.tasks })})</span><br />
+                <span className="note small">{b.description}</span></span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="row between">
+          <span className="note">{t("{n} tâche(s) au total", { n: tasks })}</span>
+          <div className="row">
+            <button className="btn sm" onClick={() => setUsing(!using)} aria-expanded={using}>{t("Créer une intervention")}</button>
+            {!compact && (
+              <button className="btn ghost sm" disabled={save.isPending} onClick={askSave}
+                title={t("Ajouter une copie à la bibliothèque, pour l'adapter aux habitudes de l'équipe")}>
+                {t("Copier dans la bibliothèque")}
+              </button>
+            )}
+          </div>
+        </div>
+        {save.error && <p className="err" role="alert">{why(save.error)}</p>}
+        {saved && <p className="ok" role="status">{t("Modèle « {name} » ajouté à la bibliothèque.", { name: saved })}</p>}
+      </div>
+      {using && (
+        <form className="addform tpl-use" onSubmit={submit}>
+          <label>{t("Code")}<input name="code" required pattern="[A-Za-z0-9_\-]+" minLength={2} maxLength={32} placeholder="NTE-MIG" /></label>
+          <label>{t("Intitulé")}<input name="title" required minLength={2} maxLength={200} defaultValue={model.name} /></label>
+          <label>{t("Début de l'intervention (facultatif)")}<input name="start" type="datetime-local" /></label>
+          <p className="note">{t("Avec une date de début, la préparation se place dans les semaines d'avant et le suivi dans les semaines d'après. La fenêtre est calculée d'après les blocs cochés.")}</p>
+          {use.error && <p className="err" role="alert">{why(use.error)}</p>}
+          <div className="row"><button className="btn" disabled={use.isPending}>{t("Créer")}</button></div>
+          <p className="note">{t("Vous en serez le chef de projet.")}</p>
+        </form>
+      )}
+    </li>
   );
 }
 

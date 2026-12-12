@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .. import audit, custom, library, transfer
+from .. import audit, custom, library, plan_infra, transfer
 from ..db import get_db
 from ..deps import client_ip, current_user, require
 from ..i18n import request_lang
@@ -44,6 +44,38 @@ class TemplateUse(BaseModel):
     window_start: datetime | None = None
 
 
+Blocks = Field(default_factory=list, max_length=20)
+
+
+class BuiltinUse(TemplateUse):
+    blocks: list[str] = Blocks
+
+
+class BuiltinSave(BaseModel):
+    name: str = Name
+    description: str | None = Description
+    blocks: list[str] = Blocks
+
+
+# Modèles fournis avec l'application. Ils ne sont pas en base : on les construit à la demande,
+# avec les blocs cochés, dans la langue de la personne.
+BUILTIN = {plan_infra.KEY: plan_infra}
+
+
+def _builtin(key: str):
+    mod = BUILTIN.get(key)
+    if mod is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Modèle introuvable")
+    return mod
+
+
+def _built(key: str, blocks: list[str], lang: str) -> dict:
+    try:
+        return _builtin(key).build(blocks, lang)
+    except transfer.ImportProblem as exc:
+        raise HTTPException(422, {"problems": exc.problems}) from None
+
+
 def _can_manage(t: Template, user: User) -> bool:
     return user.is_admin or (t.created_by is not None and t.created_by == user.id)
 
@@ -66,7 +98,7 @@ async def _out(db: AsyncSession, rows: list[Template], user: User, lang: str) ->
             "updated_at": t.updated_at.isoformat() if t.updated_at else None,
             "created_by": names.get(t.created_by),
             "can_manage": _can_manage(t, user),
-            "has_schedule": any(library.OFFSET in n for n in t.tree.get("nodes", [])),
+            "has_schedule": any(library.OFFSET in n or library.START in n for n in t.tree.get("nodes", [])),
             **library.stats(t.tree),
         }
         for t in rows
@@ -201,6 +233,12 @@ async def use_template(
 ):
     """Crée une nouvelle intervention à partir du modèle ; la personne devient chef de projet."""
     t = await _get(db, template_id)
+    return await _create_from(db, t.tree, body, user, request, t.name)
+
+
+async def _create_from(
+    db: AsyncSession, tree: dict, body: TemplateUse, user: User, request: Request, name: str
+) -> dict:
     same = (await db.execute(select(Project.deleted_at).where(Project.code == body.code))).first()
     if same is not None:
         raise HTTPException(
@@ -209,7 +247,7 @@ async def use_template(
             if same[0] is not None
             else "Ce code est déjà pris par une autre intervention",
         )
-    raw = library.instantiate(t.tree, code=body.code, title=body.title.strip(), window_start=body.window_start)
+    raw = library.instantiate(tree, code=body.code, title=body.title.strip(), window_start=body.window_start)
     try:
         data = transfer.parse(raw)
     except transfer.ImportProblem as exc:
@@ -222,10 +260,66 @@ async def use_template(
         action="create",
         object_type="project",
         object_id=project.id,
-        after={"code": project.code, "title": project.title, "template": t.name},
+        after={"code": project.code, "title": project.title, "template": name},
     )
     await db.commit()
     return {"id": str(project.id), **summary}
+
+
+@router.get("/templates/builtin")
+async def builtin_templates(request: Request, _: User = Depends(current_user)):
+    """Modèles fournis avec l'application et leurs blocs au choix."""
+    lang = request_lang(request)
+    return [mod.catalog(lang) for mod in BUILTIN.values()]
+
+
+@router.post("/templates/builtin/{key}/use", status_code=201)
+async def use_builtin(
+    key: str,
+    body: BuiltinUse,
+    request: Request,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Crée une intervention depuis un modèle fourni, avec les blocs cochés."""
+    lang = request_lang(request)
+    tree = _built(key, body.blocks, lang)
+    return await _create_from(db, tree, body, user, request, _builtin(key).catalog(lang)["name"])
+
+
+@router.post("/templates/builtin/{key}/save", status_code=201)
+async def save_builtin(
+    key: str,
+    body: BuiltinSave,
+    request: Request,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Copie un modèle fourni dans la bibliothèque, pour l'adapter aux habitudes de l'équipe."""
+    lang = request_lang(request)
+    content = _built(key, body.blocks, lang)
+    name = body.name.strip()
+    await _name_free(db, name)
+    t = Template(
+        name=name,
+        description=(body.description or "").strip() or None,
+        tree=content,
+        kind=content["project"]["kind"],
+        created_by=user.id,
+    )
+    db.add(t)
+    await db.flush()
+    await audit.record(
+        db,
+        user_id=user.id,
+        ip=client_ip(request),
+        action="template_save",
+        object_type="template",
+        object_id=t.id,
+        after={"template": name, "builtin": key, "blocks": sorted(body.blocks), **library.stats(content)},
+    )
+    await db.commit()
+    return (await _out(db, [t], user, lang))[0]
 
 
 @router.get("/templates/{template_id}/export")
