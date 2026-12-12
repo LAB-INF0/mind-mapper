@@ -3178,7 +3178,7 @@ export const EN: Record<string, string> = {
   "Modèles fournis": "Built-in templates",
   "fourni avec Mind Mapper": "built into Mind Mapper",
   "Blocs à inclure": "Blocks to include",
-  "Le socle est toujours là : cadrage et RACI, état initial, conception, préparation, jour J, contrôles, tests, recette et support après intervention.": "The core is always there: scoping and RACI, current state, design, preparation, D-day, checks, tests, acceptance and post-intervention support.",
+  "Le socle est toujours là : cadrage et RACI, audit et découverte des cibles, inventaire des liaisons, conception, préparation, jour J, contrôles, tests, recette et support après intervention.": "The core is always there: scoping and RACI, target audit and discovery, link inventory, design, preparation, D-day, checks, tests, acceptance and post-intervention support.",
   "{n} tâche(s) au total": "{n} task(s) in total",
   "Nom du modèle dans la bibliothèque :": "Template name in the library:",
   "Ajouter une copie à la bibliothèque, pour l'adapter aux habitudes de l'équipe": "Add a copy to the library to adapt it to the team's habits",

@@ -218,7 +218,7 @@ function BuiltinCard({ model, compact, onCreated }: { model: BuiltinTemplate; co
         </div>
         <fieldset className="plain tpl-blocks">
           <legend>{t("Blocs à inclure")}</legend>
-          <p className="note small">{t("Le socle est toujours là : cadrage et RACI, état initial, conception, préparation, jour J, contrôles, tests, recette et support après intervention.")}</p>
+          <p className="note small">{t("Le socle est toujours là : cadrage et RACI, audit et découverte des cibles, inventaire des liaisons, conception, préparation, jour J, contrôles, tests, recette et support après intervention.")}</p>
           {model.blocks.map((b) => (
             <label key={b.key} className="inline">
               <input type="checkbox" checked={blocks.includes(b.key)} onChange={(e) => toggle(b.key, e.target.checked)} />

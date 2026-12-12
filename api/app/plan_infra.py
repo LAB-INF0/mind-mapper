@@ -233,10 +233,28 @@ CADRAGE = Phase(
     ],
 )
 
-INITIAL = Phase(
-    "initial",
-    ("État initial (avant)", "Current state (before)"),
+AUDIT = Phase(
+    "audit",
+    ("Audit et découverte des cibles", "Target audit and discovery"),
     [
+        Task(
+            "u0",
+            ("Accès et autorisations pour l'audit", "Access and permissions for the audit"),
+            CP,
+            (
+                "Rien n'est modifié pendant l'audit : comptes en lecture seule, accord écrit pour les scans.",
+                "Nothing is changed during the audit: read-only accounts, written approval for scans.",
+            ),
+            minutes=2 * H,
+            start=-42 * D,
+            key=True,
+            checklist=[
+                c("Comptes en lecture seule sur les équipements", "Read-only accounts on devices"),
+                c("Accord écrit pour les scans réseau", "Written approval for network scans", True),
+                c("Accès aux locaux techniques planifié", "Server room access scheduled"),
+                c("Documentation existante récupérée", "Existing documentation collected"),
+            ],
+        ),
         Task(
             "e1",
             ("Inventaire par catégorie d'équipement", "Inventory by device category"),
@@ -246,7 +264,7 @@ INITIAL = Phase(
                 "Start from monitoring, IPAM and DHCP leases, then complete on site.",
             ),
             minutes=8 * H,
-            start=-30 * D,
+            start=-38 * D,
             checklist=[
                 c("Réseau : firewalls, switchs, routeurs, wifi", "Network: firewalls, switches, routers, Wi-Fi"),
                 c("Serveurs et stockage", "Servers and storage"),
@@ -266,7 +284,7 @@ INITIAL = Phase(
                 "Who talks to whom, on which port, and what breaks if it stops.",
             ),
             minutes=8 * H,
-            start=-25 * D,
+            start=-33 * D,
             key=True,
         ),
         Task(
@@ -278,7 +296,7 @@ INITIAL = Phase(
                 "This is what gets forgotten most often: search configurations, scripts and contracts.",
             ),
             minutes=6 * H,
-            start=-20 * D,
+            start=-31 * D,
             key=True,
             checklist=[
                 c("Scripts et tâches planifiées", "Scripts and scheduled tasks"),
@@ -293,6 +311,166 @@ INITIAL = Phase(
                 c("Imprimantes déclarées dans les GPO", "Printers set in group policies"),
             ],
         ),
+        Task(
+            "u1",
+            ("Découverte réseau : ce qui est vraiment branché", "Network discovery: what is really connected"),
+            NET,
+            (
+                "Comparer la documentation au réel : scans, tables des équipements, voisins.",
+                "Compare documentation with reality: scans, device tables, neighbours.",
+            ),
+            minutes=8 * H,
+            start=-38 * D,
+            key=True,
+            after=["u0"],
+            checklist=[
+                c("Scan de chaque sous-réseau (hôtes et ports ouverts)", "Scan of each subnet (hosts and open ports)"),
+                c("Tables ARP et MAC des switchs exportées", "Switch ARP and MAC tables exported"),
+                c("Voisins LLDP / CDP relevés", "LLDP / CDP neighbours recorded"),
+                c("Baux et réservations DHCP exportés", "DHCP leases and reservations exported"),
+                c("Écarts entre IPAM et réel listés", "Gaps between IPAM and reality listed"),
+                c("Équipements inconnus identifiés", "Unknown devices identified"),
+            ],
+        ),
+        Task(
+            "u2",
+            ("Configurations, versions et fin de support", "Configurations, versions and end of support"),
+            _and(NET, SYS),
+            (
+                "Une copie de chaque configuration avant de penser à la cible.",
+                "A copy of every configuration before thinking about the target.",
+            ),
+            minutes=6 * H,
+            start=-36 * D,
+            after=["u0"],
+            checklist=[
+                c("Configurations des équipements réseau collectées", "Network device configurations collected"),
+                c("Versions logicielles et firmwares relevés", "Software and firmware versions recorded"),
+                c("Matériel en fin de support repéré", "End-of-support hardware flagged"),
+                c("Contrats de maintenance et licences vérifiés", "Maintenance contracts and licences checked"),
+                c("Comptes d'administration et accès distants recensés", "Admin accounts and remote access listed"),
+            ],
+        ),
+        Task(
+            "u3",
+            ("Inventaire de toutes les liaisons", "Inventory of all links"),
+            NET,
+            (
+                "Chaque liaison avec son type, ses extrémités, son opérateur, son routage, son contact et son état. "
+                "Une liaison oubliée, c'est un site ou un partenaire coupé le jour J.",
+                "Every link with its type, endpoints, carrier, routing, contact and state. "
+                "A forgotten link means a site or partner cut off on D-day.",
+            ),
+            minutes=8 * H,
+            start=-35 * D,
+            key=True,
+            after=["u0"],
+            columns=[
+                ("Liaison", "Link"),
+                ("À relever", "To record"),
+                ("Contact", "Contact"),
+            ],
+            rows=[
+                [
+                    ("Tunnels IPsec site à site", "Site-to-site IPsec tunnels"),
+                    (
+                        "Pairs, IP publiques, phases 1 et 2 (chiffrement, DH, durées), réseaux chiffrés, "
+                        "PSK ou certificats",
+                        "Peers, public IPs, phases 1 and 2 (cipher, DH, lifetimes), protected networks, "
+                        "PSK or certificates",
+                    ),
+                    ("Partenaire ou site distant", "Partner or remote site"),
+                ],
+                [
+                    ("MPLS", "MPLS"),
+                    (
+                        "Référence du circuit, CE / PE, BGP ou statique, préfixes annoncés, QoS",
+                        "Circuit ID, CE / PE, BGP or static, announced prefixes, QoS",
+                    ),
+                    ("Opérateur", "Carrier"),
+                ],
+                [
+                    ("VPN SSL et accès nomades", "SSL VPN and remote users"),
+                    (
+                        "Portail, pool d'adresses, authentification (RADIUS, LDAP, MFA), certificat, routes poussées",
+                        "Portal, address pool, authentication (RADIUS, LDAP, MFA), certificate, pushed routes",
+                    ),
+                    ("Équipe sécurité", "Security team"),
+                ],
+                [
+                    ("SD-WAN", "SD-WAN"),
+                    ("Sites, politiques de trafic, liens sous-jacents", "Sites, traffic policies, underlay links"),
+                    ("Opérateur ou intégrateur", "Carrier or integrator"),
+                ],
+                [
+                    ("Accès internet", "Internet access"),
+                    (
+                        "IP publiques, NAT, DNS publics qui pointent dessus, débit",
+                        "Public IPs, NAT, public DNS pointing at them, bandwidth",
+                    ),
+                    ("Opérateur", "Carrier"),
+                ],
+                [
+                    ("Liens de secours (4G, ADSL, second opérateur)", "Backup links (4G, DSL, second carrier)"),
+                    ("Bascule automatique ou manuelle, dernier test", "Automatic or manual failover, last test"),
+                    ("Opérateur", "Carrier"),
+                ],
+                [
+                    ("Liaisons louées, fibre noire, GRE, L2 étendu", "Leased lines, dark fibre, GRE, extended L2"),
+                    ("Extrémités, VLAN transportés, MTU", "Endpoints, carried VLANs, MTU"),
+                    ("Opérateur", "Carrier"),
+                ],
+                [
+                    ("Accès de télémaintenance des prestataires", "Contractor remote maintenance access"),
+                    (
+                        "Outil, adresses sources autorisées, machines joignables",
+                        "Tool, allowed source addresses, reachable machines",
+                    ),
+                    ("Prestataires", "Contractors"),
+                ],
+            ],
+        ),
+        Task(
+            "u4",
+            (
+                "Entretiens avec les métiers et les propriétaires d'applications",
+                "Interviews with business and application owners",
+            ),
+            CP,
+            (
+                "Ce que la documentation ne dit pas : horaires, usages cachés, dépendances, "
+                "ce qui ne doit jamais s'arrêter.",
+                "What documentation doesn't say: hours, hidden uses, dependencies, what must never stop.",
+            ),
+            minutes=6 * H,
+            start=-34 * D,
+        ),
+        Task(
+            "u5",
+            ("Rapport d'audit et écarts à traiter", "Audit report and gaps to address"),
+            _and(CP, ARCHI),
+            (
+                "Synthèse de la découverte, risques nouveaux ajoutés au registre, décision de passer à la conception.",
+                "Discovery summary, new risks added to the register, decision to move on to design.",
+            ),
+            minutes=4 * H,
+            start=-28 * D,
+            key=True,
+            after=["e1", "u1", "u2", "u3", "e2", "e3", "u4"],
+            checklist=[
+                c("Écarts entre documentation et réel listés", "Gaps between documentation and reality listed"),
+                c("Risques nouveaux ajoutés au registre", "New risks added to the register"),
+                c("Surprises remontées au chef de projet", "Surprises reported to the project manager"),
+                c("Rapport validé avant la conception", "Report approved before design", True),
+            ],
+        ),
+    ],
+)
+
+INITIAL = Phase(
+    "initial",
+    ("État initial juste avant", "Current state right before"),
+    [
         Task(
             "e4",
             ("Sauvegardes vérifiées avec test de restauration", "Backups checked with a restore test"),
@@ -323,6 +501,10 @@ INITIAL = Phase(
                 c("Tables de routage exportées", "Routing tables exported"),
                 c("Traceroute vers les sites et services clés", "Traceroute to key sites and services"),
                 c("Capture de l'état de la supervision", "Snapshot of the monitoring state"),
+                c(
+                    "État des tunnels IPsec, sessions BGP / MPLS et VPN SSL",
+                    "State of IPsec tunnels, BGP / MPLS sessions and SSL VPN",
+                ),
                 c("Liste des services qui répondent", "List of services that answer"),
             ],
         ),
@@ -344,6 +526,7 @@ CONCEPTION = Phase(
             minutes=8 * H,
             start=-21 * D,
             key=True,
+            after=["u5"],
         ),
         Task(
             "d2",
@@ -382,7 +565,41 @@ CONCEPTION = Phase(
             ),
             minutes=6 * H,
             start=-16 * D,
-            after=["e2"],
+            after=["e2", "u5"],
+        ),
+        Task(
+            "d7",
+            ("Liaisons cibles et changements chez les tiers", "Target links and changes at third parties"),
+            _and(ARCHI, SEC),
+            (
+                "Pour chaque liaison de l'inventaire : ce qui change de notre côté et ce que le partenaire ou "
+                "l'opérateur doit changer du sien, avec son délai.",
+                "For each link in the inventory: what changes on our side and what the partner or carrier "
+                "must change on theirs, with their lead time.",
+            ),
+            minutes=4 * H,
+            start=-18 * D,
+            key=True,
+            after=["u3"],
+            checklist=[
+                c(
+                    "IPsec : nouveaux pairs, réseaux chiffrés et paramètres envoyés aux partenaires",
+                    "IPsec: new peers, protected networks and settings sent to partners",
+                ),
+                c(
+                    "MPLS : préfixes annoncés et routage à modifier chez l'opérateur",
+                    "MPLS: announced prefixes and routing to change at the carrier",
+                ),
+                c(
+                    "VPN SSL : pool d'adresses, routes poussées, certificat",
+                    "SSL VPN: address pool, pushed routes, certificate",
+                ),
+                c("SD-WAN : politiques et sites à mettre à jour", "SD-WAN: policies and sites to update"),
+                c(
+                    "Listes blanches chez les partenaires si l'IP publique change",
+                    "Partner allow lists if the public IP changes",
+                ),
+            ],
         ),
         Task(
             "d5",
@@ -392,7 +609,7 @@ CONCEPTION = Phase(
             minutes=6 * H,
             start=-14 * D,
             key=True,
-            after=["d1", "d2", "d3", "d4"],
+            after=["d1", "d2", "d3", "d4", "d7"],
         ),
         Task(
             "d6",
@@ -462,6 +679,32 @@ PREPARATION = Phase(
             minutes=2 * H,
             start=-3 * D,
             after=["d3"],
+        ),
+        Task(
+            "p8",
+            ("Partenaires et opérateurs prêts pour le jour J", "Partners and carriers ready for D-day"),
+            CP,
+            (
+                "Chaque tiers concerné par une liaison a reçu sa configuration et sera joignable pendant la fenêtre.",
+                "Every third party involved in a link has its configuration and will be reachable during the window.",
+            ),
+            minutes=2 * H,
+            start=-10 * D,
+            key=True,
+            after=["d7"],
+            checklist=[
+                c(
+                    "Configuration IPsec reçue et préparée par chaque partenaire",
+                    "IPsec configuration received and prepared by each partner",
+                ),
+                c(
+                    "Ticket de modification MPLS planifié chez l'opérateur",
+                    "MPLS change ticket scheduled with the carrier",
+                    True,
+                ),
+                c("Fenêtre commune confirmée par écrit", "Shared window confirmed in writing"),
+                c("Contact technique joignable le jour J", "Technical contact reachable on D-day"),
+            ],
         ),
         Task(
             "p6",
@@ -608,6 +851,41 @@ CONTROLES = Phase(
                 c("Tunnels VPN montés", "VPN tunnels up"),
                 c("Pas de routage asymétrique à travers le firewall", "No asymmetric routing through the firewall"),
                 c("MTU vérifiée sur les liens et tunnels", "MTU checked on links and tunnels"),
+            ],
+        ),
+        Task(
+            "v4",
+            ("Liaisons : IPsec, MPLS, VPN SSL, SD-WAN, secours", "Links: IPsec, MPLS, SSL VPN, SD-WAN, backup"),
+            _and(NET, SEC),
+            (
+                "Chaque liaison de l'inventaire est testée, avec le partenaire ou l'opérateur en ligne "
+                "quand il le faut.",
+                "Every link in the inventory is tested, with the partner or carrier on the line when needed.",
+            ),
+            minutes=45,
+            key=True,
+            checklist=[
+                c(
+                    "Tunnels IPsec montés (phase 1 et 2), trafic dans les deux sens",
+                    "IPsec tunnels up (phase 1 and 2), traffic both ways",
+                    True,
+                ),
+                c("Chaque partenaire confirme de son côté", "Each partner confirms on their side"),
+                c(
+                    "Sessions BGP MPLS établies, préfixes reçus et annoncés",
+                    "MPLS BGP sessions up, prefixes received and announced",
+                    True,
+                ),
+                c(
+                    "VPN SSL testé depuis l'extérieur avec un compte de test et la MFA",
+                    "SSL VPN tested from outside with a test account and MFA",
+                ),
+                c("SD-WAN : sites joignables, politiques appliquées", "SD-WAN: sites reachable, policies applied"),
+                c(
+                    "Bascule sur le lien de secours testée, puis retour",
+                    "Failover to the backup link tested, then back",
+                ),
+                c("Accès de télémaintenance des prestataires vérifiés", "Contractor remote maintenance access checked"),
             ],
         ),
         Task(
@@ -1687,6 +1965,27 @@ SOCLE_DELIVERABLES = [
 
 SOCLE_RISKS = [
     (
+        ("Équipement ou usage découvert pendant la bascule", "Device or use discovered during the cutover"),
+        (
+            "Audit et découverte avant la conception, rapport validé.",
+            "Audit and discovery before design, approved report.",
+        ),
+        3,
+        4,
+    ),
+    (
+        (
+            "Liaison oubliée ou pas mise à jour chez un partenaire ou l'opérateur",
+            "Link forgotten or not updated at a partner or carrier",
+        ),
+        (
+            "Inventaire des liaisons, changements envoyés aux tiers à J-10, test de chaque liaison le jour J.",
+            "Link inventory, changes sent to third parties at D-10, every link tested on D-day.",
+        ),
+        3,
+        5,
+    ),
+    (
         ("Perte de la main à distance pendant la bascule", "Losing remote access during the cutover"),
         (
             "Accès hors bande testé la veille, présence sur site.",
@@ -1719,6 +2018,13 @@ SOCLE_RISKS = [
 ]
 
 SOCLE_STAKEHOLDERS = [
+    (
+        ("Partenaires reliés par VPN", "Partners connected by VPN"),
+        ("Mettent à jour leurs tunnels", "Update their tunnels"),
+        "neutre",
+        3,
+        3,
+    ),
     (DIR, ("Décide du go / no-go", "Decides go / no-go"), "favorable", 5, 4),
     (METIER, ("Tests et recette", "Tests and acceptance"), "neutre", 3, 5),
     (_and(N1, N2), ("Reprennent l'exploitation", "Take over operations"), "neutre", 2, 5),
@@ -1731,10 +2037,12 @@ NAME: Txt = (
     "Infrastructure migration, move or integration plan",
 )
 DESCRIPTION: Txt = (
-    "Plan complet système et réseau : cadrage et RACI, état initial, conception, préparation, déroulé du jour J "
+    "Plan complet système et réseau : cadrage et RACI, audit et découverte des cibles, inventaire des liaisons, "
+    "conception, préparation, déroulé du jour J "
     "avec point de non-retour et retour arrière, contrôles d'accessibilité et de routes, supervision, tests, "
     "recette, hypercare et passage en MCO. Cochez les blocs utiles à la création.",
-    "Full systems and network plan: scoping and RACI, current state, design, preparation, D-day run sheet with "
+    "Full systems and network plan: scoping and RACI, target audit and discovery, link inventory, design, "
+    "preparation, D-day run sheet with "
     "point of no return and rollback, reachability and route checks, monitoring, tests, acceptance, hypercare and "
     "handover to operations. Tick the blocks you need when creating it.",
 )
@@ -1762,7 +2070,20 @@ def _when(start: int | None, lang: str, post: bool = False) -> str:
 def _phases(blocks: set[str]) -> list[Phase]:
     chosen = [b for b in BLOCKS if b.key in blocks]
     middle = [p for b in chosen for p in b.phases]
-    return [CADRAGE, INITIAL, CONCEPTION, PREPARATION, JOUR_J, *middle, CONTROLES, TESTS, FIN_J, RECETTE, SUPPORT]
+    return [
+        CADRAGE,
+        AUDIT,
+        INITIAL,
+        CONCEPTION,
+        PREPARATION,
+        JOUR_J,
+        *middle,
+        CONTROLES,
+        TESTS,
+        FIN_J,
+        RECETTE,
+        SUPPORT,
+    ]
 
 
 def _ceil(minutes: int, step: int) -> int:
@@ -1896,12 +2217,12 @@ def build(blocks: list[str] | set[str], lang: str = "fr") -> dict[str, Any]:
                     deps.append({"node": task.ref, "depends_on": ref})
 
     # Le déroulé : les contrôles attendent toute la bascule, la décision attend contrôles et tests.
-    for ref in ("v1", "v2", "v3"):
+    for ref in ("v1", "v2", "v3", "v4"):
         for done in sorted(day_tasks):
             deps.append({"node": ref, "depends_on": done})
         if not day_tasks:
             deps.append({"node": ref, "depends_on": "j3"})
-    for ref in ("v3", "t2", "t3"):
+    for ref in ("v3", "v4", "t2", "t3"):
         deps.append({"node": "j8", "depends_on": ref})
 
     window, deadline = _window(nodes, deps)
