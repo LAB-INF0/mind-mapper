@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/oolphin/mind-mapper/actions/workflows/ci.yml"><img src="https://github.com/oolphin/mind-mapper/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/LAB-INF0/mind-mapper/actions/workflows/ci.yml"><img src="https://github.com/LAB-INF0/mind-mapper/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/version-0.1-ff2e7e" alt="Version 0.1">
   <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
@@ -21,7 +21,7 @@
   <a href="#screenshots">Screenshots</a> ·
   <a href="#try-it-in-five-minutes">Try it</a> ·
   <a href="#install-on-a-server">Install</a> ·
-  <a href="https://github.com/oolphin/mind-mapper/wiki/English">Documentation</a> ·
+  <a href="https://github.com/LAB-INF0/mind-mapper/wiki/English">Documentation</a> ·
   <a href="#get-involved">Get involved</a>
 </p>
 
@@ -55,7 +55,7 @@ Built for integrators, infrastructure and network teams, IT departments and serv
 - 🔒 **Serious about security.** Enforceable TOTP, brute-force protection, leaked passwords refused offline, unusual sign-in alerts, RADIUS for domain accounts, append-only audit log, a Logs tab with export and syslog/SIEM forwarding, adjustable account lockout, weekly CVE scans, break-glass access for root on the server only.
 - 📦 **Up and running in minutes.** One file, three questions, no Docker, in English or French, light or dark.
 
-The full list is in the wiki: **[Features](https://github.com/oolphin/mind-mapper/wiki/Features)**.
+The full list is in the wiki: **[Features](https://github.com/LAB-INF0/mind-mapper/wiki/Features)**.
 
 ## Screenshots
 
@@ -190,7 +190,7 @@ All screenshots come from the demo data set that ships with the code. Companies,
 You need Python 3.12 or later and Node 22.
 
 ```bash
-git clone https://github.com/oolphin/mind-mapper.git && cd mind-mapper
+git clone https://github.com/LAB-INF0/mind-mapper.git && cd mind-mapper
 
 # API, with the demo data used for the screenshots
 cd api
@@ -225,19 +225,19 @@ A few minutes later, a summary gives you the address, the login and a temporary 
 
 Locked-out administrator (lost password or TOTP)? On the server, **as root or with sudo**: `sudo mind-mapper-secours`.
 
-Every option is in the wiki: **[English overview](https://github.com/oolphin/mind-mapper/wiki/English)**, then [Installation](https://github.com/oolphin/mind-mapper/wiki/Installation) (in French).
+Every option is in the wiki: **[English overview](https://github.com/LAB-INF0/mind-mapper/wiki/English)**, then [Installation](https://github.com/LAB-INF0/mind-mapper/wiki/Installation) (in French).
 
 > Mind Mapper holds network diagrams and addressing plans. Keep it behind a VPN or an identity-aware proxy rather than exposing it straight to the Internet.
 
 ## Documentation
 
-Everything else is in the **[wiki](https://github.com/oolphin/mind-mapper/wiki/)**: start with the [English overview](https://github.com/oolphin/mind-mapper/wiki/English) and the [Features](https://github.com/oolphin/mind-mapper/wiki/Features) page. The detailed guide is written in French for now.
+Everything else is in the **[wiki](https://github.com/LAB-INF0/mind-mapper/wiki/)**: start with the [English overview](https://github.com/LAB-INF0/mind-mapper/wiki/English) and the [Features](https://github.com/LAB-INF0/mind-mapper/wiki/Features) page. The detailed guide is written in French for now.
 
 ## Get involved
 
 Mind Mapper is made by people from the field, for people in the field. Your feedback counts, even if you never write a line of code.
 
-- **Found a bug?** Open an [issue](https://github.com/oolphin/mind-mapper/issues/new/choose) with the "Bug" template.
+- **Found a bug?** Open an [issue](https://github.com/LAB-INF0/mind-mapper/issues/new/choose) with the "Bug" template.
 - **Missing something for your next migration?** That's what the "Idée" (idea) template is for. Tell us about the intervention, we'll take care of the feature.
 - **Want to code?** Read [CONTRIBUTING.md](CONTRIBUTING.md): setup, conventions and how to propose a change. Issues and pull requests in English are welcome.
 - **Security issue?** No public issue please, write to contact@thetekitpro.fr (see [SECURITY.md](SECURITY.md)).

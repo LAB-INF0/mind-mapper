@@ -1,6 +1,6 @@
 Mind Mapper sert aussi à faire tourner des équipes. Chaque équipe a ses managers, ses membres et ses propres interventions : elle avance seule sur son planning, et quand il le faut, elle travaille avec une autre équipe sur la même intervention ou lui confie une tâche précise.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/equipes.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/equipes.png" alt="Onglet Équipes : la liste des équipes à gauche, l'équipe Infra Nantes à droite avec ses membres, leur charge, son intervention et les tâches qu'on lui a confiées"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/equipes.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/equipes.png" alt="Onglet Équipes : la liste des équipes à gauche, l'équipe Infra Nantes à droite avec ses membres, leur charge, son intervention et les tâches qu'on lui a confiées"></picture>
 
 ## Les mots
 
@@ -61,7 +61,7 @@ La liste de gauche montre vos équipes, ou toutes celles de l'installation avec 
 
 Sur l'accueil, le widget **Mon équipe** liste les membres de vos équipes et ceux qui travaillent avec vous sur vos interventions, avec leurs tâches en retard, terminées sur la période et à venir. L'étiquette **Mon équipe** signale ceux dont vous êtes le manager. Un clic sur un nom ouvre sa fiche, comme depuis la page d'une équipe.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/fiche-membre.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/fiche-membre.png" alt="Fiche d'un membre : ses équipes, ses interventions avec son rôle et son avancement, et ses tâches rangées en retard, en cours, à venir et terminées"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/fiche-membre.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/fiche-membre.png" alt="Fiche d'un membre : ses équipes, ses interventions avec son rôle et son avancement, et ses tâches rangées en retard, en cours, à venir et terminées"></picture>
 
 La fiche montre ses équipes, ses interventions (avec son rôle et ses tâches terminées sur le total) et ses tâches. Ce qu'on y voit dépend du lien qu'on a avec la personne :
 

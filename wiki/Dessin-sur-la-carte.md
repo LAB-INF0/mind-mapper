@@ -2,7 +2,7 @@ Parfois le plan est plus vite dessiné qu'écrit. Le bouton **Dessiner** de la b
 
 Sur une intervention vide, la carte propose directement « Dessiner le plan à main levée ».
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/dessin-a-main-levee.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/dessin-a-main-levee.png" alt="Un plan dessiné à main levée sur la carte : une bulle, trois cadres reliés par des flèches, un tableau, et l'aperçu de ce qui sera créé dans le panneau de droite" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/dessin-a-main-levee.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/dessin-a-main-levee.png" alt="Un plan dessiné à main levée sur la carte : une bulle, trois cadres reliés par des flèches, un tableau, et l'aperçu de ce qui sera créé dans le panneau de droite" width="100%"></picture>
 
 ## Ce que l'application reconnaît
 
@@ -39,7 +39,7 @@ On choisit aussi ce que devient le dessin une fois appliqué : on l'efface, on g
 
 Après coup, un seul Ctrl+Z retire tout ce que le dessin a créé (tuiles, dépendances et annotations), et Ctrl+Y le remet.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/dessin-mis-au-propre.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/dessin-mis-au-propre.png" alt="Le même plan une fois appliqué : une phase, trois tâches liées par des dépendances, un tableau de serveurs et une tâche à part" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/dessin-mis-au-propre.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/dessin-mis-au-propre.png" alt="Le même plan une fois appliqué : une phase, trois tâches liées par des dépendances, un tableau de serveurs et une tâche à part" width="100%"></picture>
 
 ## Les outils du calque
 

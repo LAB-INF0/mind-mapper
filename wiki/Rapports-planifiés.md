@@ -1,8 +1,8 @@
 Le point du lundi matin, on finit toujours par le faire à la main : ouvrir l'intervention, exporter le PDF, l'attacher à un mail, retrouver la liste des destinataires. Un rapport planifié le fait à votre place, à l'heure dite, et l'envoie par les canaux de notification déjà ouverts sur le serveur (mail, Teams, webhook).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/rapports-planifies.png">
-  <img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/rapports-planifies.png" alt="Onglet Rapport avec deux rapports planifiés : le point hebdo du lundi et le bilan mensuel direction, avec la prochaine date d'envoi et le résultat du dernier envoi" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/rapports-planifies.png">
+  <img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/rapports-planifies.png" alt="Onglet Rapport avec deux rapports planifiés : le point hebdo du lundi et le bilan mensuel direction, avec la prochaine date d'envoi et le résultat du dernier envoi" width="900">
 </picture>
 
 ## Où ça se règle
@@ -10,8 +10,8 @@ Le point du lundi matin, on finit toujours par le faire à la main : ouvrir l'in
 Dans l'intervention, onglet **Rapport**, rubrique **Rapports planifiés**. Tout le monde voit la liste ; seuls les chefs de projet (et les administrateurs) créent, modifient, envoient ou suppriment un rapport. Une intervention peut en avoir 20.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/rapports-planifies-reglage.png">
-  <img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/rapports-planifies-reglage.png" alt="Formulaire d'un rapport planifié : fréquence, jour et heure, sections du contenu, fichiers joints, thème et destinataires" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/rapports-planifies-reglage.png">
+  <img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/rapports-planifies-reglage.png" alt="Formulaire d'un rapport planifié : fréquence, jour et heure, sections du contenu, fichiers joints, thème et destinataires" width="900">
 </picture>
 
 ## Quand

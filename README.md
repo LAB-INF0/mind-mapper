@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/oolphin/mind-mapper/actions/workflows/ci.yml"><img src="https://github.com/oolphin/mind-mapper/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/LAB-INF0/mind-mapper/actions/workflows/ci.yml"><img src="https://github.com/LAB-INF0/mind-mapper/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/version-0.1-ff2e7e" alt="Version 0.1">
   <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
@@ -21,7 +21,7 @@
   <a href="#en-images">En images</a> ·
   <a href="#essayer-en-cinq-minutes">Essayer</a> ·
   <a href="#installer-sur-un-serveur">Installer</a> ·
-  <a href="https://github.com/oolphin/mind-mapper/wiki/">Documentation</a> ·
+  <a href="https://github.com/LAB-INF0/mind-mapper/wiki/">Documentation</a> ·
   <a href="#participer">Participer</a>
 </p>
 
@@ -55,7 +55,7 @@ Pensé pour les intégrateurs, les équipes infra et réseau, les DSI et les pre
 - 🔒 **Sérieux sur la sécurité.** TOTP imposable, anti force brute, mots de passe divulgués refusés hors ligne, alerte de connexion inhabituelle, RADIUS pour les comptes du domaine, connexion unique OIDC et SAML, journal d'audit en ajout seul, onglet Journaux avec export et envoi syslog/SIEM, verrouillage des comptes réglable, scans CVE chaque semaine, accès de secours réservé à root sur le serveur.
 - 📦 **Installé en quelques minutes.** Un seul fichier, trois questions, sans Docker, en français ou en anglais, clair ou sombre.
 
-La liste complète est dans le wiki : **[Fonctionnalités](https://github.com/oolphin/mind-mapper/wiki/Fonctionnalités)**.
+La liste complète est dans le wiki : **[Fonctionnalités](https://github.com/LAB-INF0/mind-mapper/wiki/Fonctionnalités)**.
 
 ## En images
 
@@ -190,7 +190,7 @@ Toutes les captures viennent du jeu de démonstration fourni avec le code. Les s
 Il faut Python 3.12 ou plus et Node 22.
 
 ```bash
-git clone https://github.com/oolphin/mind-mapper.git && cd mind-mapper
+git clone https://github.com/LAB-INF0/mind-mapper.git && cd mind-mapper
 
 # API, avec le jeu de démonstration des captures
 cd api
@@ -225,28 +225,28 @@ Quelques minutes plus tard, un résumé donne l'adresse à ouvrir, l'identifiant
 
 Administrateur bloqué (mot de passe ou TOTP perdu) ? Sur le serveur, **en root ou avec sudo** : `sudo mind-mapper-secours`.
 
-Toutes les options sont dans le wiki : **[Installation](https://github.com/oolphin/mind-mapper/wiki/Installation)** et **[Accès de secours](https://github.com/oolphin/mind-mapper/wiki/Accès-de-secours)**.
+Toutes les options sont dans le wiki : **[Installation](https://github.com/LAB-INF0/mind-mapper/wiki/Installation)** et **[Accès de secours](https://github.com/LAB-INF0/mind-mapper/wiki/Accès-de-secours)**.
 
 > Mind Mapper contient des plans réseau et des adressages. Gardez-le derrière un VPN ou un proxy d'identité plutôt qu'exposé directement sur Internet.
 
 ## Documentation
 
-Tout le détail est dans le **[wiki](https://github.com/oolphin/mind-mapper/wiki/)** :
+Tout le détail est dans le **[wiki](https://github.com/LAB-INF0/mind-mapper/wiki/)** :
 
 | Démarrer | Utiliser | Administrer |
 |---|---|---|
-| [Installation](https://github.com/oolphin/mind-mapper/wiki/Installation) | [La carte](https://github.com/oolphin/mind-mapper/wiki/La-carte) · [Check-lists](https://github.com/oolphin/mind-mapper/wiki/Check-lists) | [Sécurité](https://github.com/oolphin/mind-mapper/wiki/Sécurité) |
-| [Premiers pas](https://github.com/oolphin/mind-mapper/wiki/Premiers-pas) | [Les vues](https://github.com/oolphin/mind-mapper/wiki/Les-vues) · [Diagrammes](https://github.com/oolphin/mind-mapper/wiki/Diagrammes) | [RADIUS](https://github.com/oolphin/mind-mapper/wiki/RADIUS) · [SSO](https://github.com/oolphin/mind-mapper/wiki/SSO) |
-| [Fonctionnalités](https://github.com/oolphin/mind-mapper/wiki/Fonctionnalités) | [Chronologie](https://github.com/oolphin/mind-mapper/wiki/Chronologie-et-retour-arrière) · [Jour J](https://github.com/oolphin/mind-mapper/wiki/Jour-J) | [Accès de secours](https://github.com/oolphin/mind-mapper/wiki/Accès-de-secours) |
-| [Architecture](https://github.com/oolphin/mind-mapper/wiki/Architecture) | [Rapport et modèles](https://github.com/oolphin/mind-mapper/wiki/Rapport-et-modèles) · [Recette](https://github.com/oolphin/mind-mapper/wiki/Recette) · [Portail client](https://github.com/oolphin/mind-mapper/wiki/Portail-client) · [Changements](https://github.com/oolphin/mind-mapper/wiki/Demandes-de-changement) · [Livrables](https://github.com/oolphin/mind-mapper/wiki/Livrables) · [Exports](https://github.com/oolphin/mind-mapper/wiki/Exports-de-pilotage) | [Comptes](https://github.com/oolphin/mind-mapper/wiki/Comptes-et-personnalisation) |
+| [Installation](https://github.com/LAB-INF0/mind-mapper/wiki/Installation) | [La carte](https://github.com/LAB-INF0/mind-mapper/wiki/La-carte) · [Check-lists](https://github.com/LAB-INF0/mind-mapper/wiki/Check-lists) | [Sécurité](https://github.com/LAB-INF0/mind-mapper/wiki/Sécurité) |
+| [Premiers pas](https://github.com/LAB-INF0/mind-mapper/wiki/Premiers-pas) | [Les vues](https://github.com/LAB-INF0/mind-mapper/wiki/Les-vues) · [Diagrammes](https://github.com/LAB-INF0/mind-mapper/wiki/Diagrammes) | [RADIUS](https://github.com/LAB-INF0/mind-mapper/wiki/RADIUS) · [SSO](https://github.com/LAB-INF0/mind-mapper/wiki/SSO) |
+| [Fonctionnalités](https://github.com/LAB-INF0/mind-mapper/wiki/Fonctionnalités) | [Chronologie](https://github.com/LAB-INF0/mind-mapper/wiki/Chronologie-et-retour-arrière) · [Jour J](https://github.com/LAB-INF0/mind-mapper/wiki/Jour-J) | [Accès de secours](https://github.com/LAB-INF0/mind-mapper/wiki/Accès-de-secours) |
+| [Architecture](https://github.com/LAB-INF0/mind-mapper/wiki/Architecture) | [Rapport et modèles](https://github.com/LAB-INF0/mind-mapper/wiki/Rapport-et-modèles) · [Recette](https://github.com/LAB-INF0/mind-mapper/wiki/Recette) · [Portail client](https://github.com/LAB-INF0/mind-mapper/wiki/Portail-client) · [Changements](https://github.com/LAB-INF0/mind-mapper/wiki/Demandes-de-changement) · [Livrables](https://github.com/LAB-INF0/mind-mapper/wiki/Livrables) · [Exports](https://github.com/LAB-INF0/mind-mapper/wiki/Exports-de-pilotage) | [Comptes](https://github.com/LAB-INF0/mind-mapper/wiki/Comptes-et-personnalisation) |
 
 ## Participer
 
 Mind Mapper est fait par des gens du terrain, pour des gens du terrain. Votre retour compte, même sans écrire une ligne de code.
 
-- **Vous avez trouvé un bug ?** Ouvrez une [issue](https://github.com/oolphin/mind-mapper/issues/new/choose) avec le modèle « Bug ».
+- **Vous avez trouvé un bug ?** Ouvrez une [issue](https://github.com/LAB-INF0/mind-mapper/issues/new/choose) avec le modèle « Bug ».
 - **Il vous manque quelque chose pour votre prochaine migration ?** Le modèle « Idée » est fait pour ça. Racontez l'intervention, on s'occupe de la fonctionnalité.
-- **Vous voulez coder ?** Lisez [CONTRIBUTING.md](CONTRIBUTING.md) et l'[architecture](https://github.com/oolphin/mind-mapper/wiki/Architecture) : installation, conventions et façon de proposer une modification.
+- **Vous voulez coder ?** Lisez [CONTRIBUTING.md](CONTRIBUTING.md) et l'[architecture](https://github.com/LAB-INF0/mind-mapper/wiki/Architecture) : installation, conventions et façon de proposer une modification.
 - **Une faille de sécurité ?** Pas d'issue publique, écrivez à contact@thetekitpro.fr (voir [SECURITY.md](SECURITY.md)).
 
 Si l'outil vous rend service, une ⭐ sur le dépôt aide d'autres équipes à le trouver.

@@ -69,7 +69,7 @@ La carte Sécurité affiche en rouge la liste des administrateurs qui ne l'ont p
 
 Si plus aucun administrateur ne peut se connecter (mot de passe oublié, téléphone perdu, compte bloqué), la seule issue est la commande `sudo mind-mapper-secours`, sur le serveur, en root. Elle choisit le compte, remplace le mot de passe, retire le TOTP si besoin, lève les blocages et ferme les sessions, avec un récapitulatif à valider et un retour possible à chaque question. Rien de tout ça n'est accessible depuis le web. Chaque passage est inscrit au journal d'audit et ressort en rouge dans la carte Sécurité. Le mode d'emploi complet est dans [Accès de secours](Accès-de-secours).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/acces-secours-terminal.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/acces-secours-terminal.png" alt="L'assistant mind-mapper-secours lancé en root sur le serveur" width="640"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/acces-secours-terminal.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/acces-secours-terminal.png" alt="L'assistant mind-mapper-secours lancé en root sur le serveur" width="640"></picture>
 
 ## Comptes du domaine (RADIUS)
 

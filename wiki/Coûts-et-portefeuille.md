@@ -2,7 +2,7 @@ Mind Mapper sert à préparer des interventions, mais beaucoup d'équipes l'util
 
 Rien n'est obligatoire. Les deux modules sont coupés à l'installation. Tant qu'un module est coupé, il n'existe pas pour les utilisateurs : pas d'onglet, pas de champ dans le panneau des tâches, rien dans les exports ni dans le rapport.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/onglet-projet-intervention.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/onglet-projet-intervention.png" alt="Barre d'onglets avec Portefeuille, Coûts et l'onglet Projet / Intervention"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/onglet-projet-intervention.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/onglet-projet-intervention.png" alt="Barre d'onglets avec Portefeuille, Coûts et l'onglet Projet / Intervention"></picture>
 
 Au passage, l'onglet de création s'appelle désormais **Projet / Intervention** : on y crée l'un ou l'autre, de la même façon (type, code, intitulé, équipe, carte de départ, modèle, document ou fichier exporté).
 
@@ -10,7 +10,7 @@ Au passage, l'onglet de création s'appelle désormais **Projet / Intervention**
 
 Dans **Personnalisation > Modules de gestion de projet**, l'administrateur coche ce qu'il veut.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/modules-personnalisation.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/modules-personnalisation.png" alt="Rubrique Modules de gestion de projet : coûts activés en euros, taux par défaut 55, seuil d'alerte 90 %, portefeuille activé, puis la liste des taux horaires par personne" width="720"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/modules-personnalisation.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/modules-personnalisation.png" alt="Rubrique Modules de gestion de projet : coûts activés en euros, taux par défaut 55, seuil d'alerte 90 %, portefeuille activé, puis la liste des taux horaires par personne" width="720"></picture>
 
 Pour les coûts :
 
@@ -30,7 +30,7 @@ Pour le portefeuille, une seule case, et le nombre de jours avant la fin à part
 
 L'onglet **Coûts** apparaît à côté du Rapport pour qui a le droit de voir les montants.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/couts-onglet.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/couts-onglet.png" alt="Onglet Coûts de NTE-DC27 : budget 48 000 €, 18 366 € dépensés, prévu, prévision à terminaison, écart, puis le tableau des tâches avec dépenses, heures et main-d'œuvre"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/couts-onglet.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/couts-onglet.png" alt="Onglet Coûts de NTE-DC27 : budget 48 000 €, 18 366 € dépensés, prévu, prévision à terminaison, écart, puis le tableau des tâches avec dépenses, heures et main-d'œuvre"></picture>
 
 Deux sortes de coûts s'additionnent :
 
@@ -59,13 +59,13 @@ En bas, la **main-d'œuvre par personne** : taux appliqué (avec la mention « p
 
 Le même bloc se retrouve dans le panneau de la tâche, sous le planning : dépense prévue, dépense réelle, le temps passé relu dans la feuille de temps, et le total avec les sous-tâches. Juste en dessous, le bloc « Temps passé » sert à saisir ou corriger ce temps.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/couts-panneau.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/couts-panneau.png" alt="Bloc Coûts dans le panneau de la tâche Préconfig. switchs cœur : 3 200 € prévus, 3 480 € réels, 8 h passées" width="360"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/couts-panneau.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/couts-panneau.png" alt="Bloc Coûts dans le panneau de la tâche Préconfig. switchs cœur : 3 200 € prévus, 3 480 € réels, 8 h passées" width="360"></picture>
 
 ## Le portefeuille
 
 L'onglet **Portefeuille** réunit tous les projets et interventions auxquels vous avez accès, sur une seule page.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/portefeuille.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/portefeuille.png" alt="Portefeuille : quatre projets, un en difficulté (tâche bloquée), trois en bonne voie, avec équipes, chef de projet, fenêtre, avancement, budget, réel et prévision"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/portefeuille.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/portefeuille.png" alt="Portefeuille : quatre projets, un en difficulté (tâche bloquée), trois en bonne voie, avec équipes, chef de projet, fenêtre, avancement, budget, réel et prévision"></picture>
 
 Pour chaque projet : sa santé, son code, son type, ses équipes, son chef de projet, sa fenêtre, son avancement (le même calcul pondéré que sur la carte), les tâches en retard ou bloquées, et, si le module Coûts est actif et que vous avez le droit de les voir, le budget, le réel avec sa jauge et la prévision.
 

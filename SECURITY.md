@@ -15,7 +15,7 @@ Nous accusons réception sous 72 heures et vous tenons informé jusqu'à la corr
 - Limite de débit générale par adresse, taille des requêtes bornée (2 Mo, 20 Mo pour les imports de fichiers), requête d'écriture venant d'un autre site refusée (contrôle de l'en-tête Origin en plus du jeton CSRF).
 - Sessions fermées après 60 minutes d'inactivité, 5 sessions ouvertes au plus par compte, cookie préfixé `__Host-` en HTTPS.
 - Tout compte créé ou réinitialisé reçoit un mot de passe provisoire affiché une seule fois. Tant qu'il n'est pas changé, l'API refuse toute autre action. Un changement ou une réinitialisation ferme les autres sessions du compte.
-- Administrateur bloqué ou mot de passe perdu : accès de secours uniquement sur le serveur, en root (`sudo mind-mapper-secours`), tracé dans le journal d'audit. Aucune route web ne permet de contourner l'authentification. Voir [Accès de secours](https://github.com/oolphin/mind-mapper/wiki/Accès-de-secours) dans le wiki.
+- Administrateur bloqué ou mot de passe perdu : accès de secours uniquement sur le serveur, en root (`sudo mind-mapper-secours`), tracé dans le journal d'audit. Aucune route web ne permet de contourner l'authentification. Voir [Accès de secours](https://github.com/LAB-INF0/mind-mapper/wiki/Accès-de-secours) dans le wiki.
 - Le premier administrateur, créé par l'installation, doit en plus configurer la double authentification juste après son nouveau mot de passe ; l'API refuse tout le reste tant que ce n'est pas fait.
 - Gestion des comptes réservée aux administrateurs. Impossible de retirer ses propres droits, de supprimer son propre compte, ou de désactiver ou supprimer le dernier administrateur.
 - Un compte supprimé est anonymisé (nom, adresse, mot de passe et TOTP effacés), retiré des interventions et des équipes, et ne peut plus se connecter. La ligne reste en base parce que le journal d'audit, en ajout seul, y fait référence ; l'adresse est libérée.
@@ -36,4 +36,4 @@ Nous accusons réception sous 72 heures et vous tenons informé jusqu'à la corr
 - Webhooks envoyés à l'adresse IP contrôlée, sans nouvelle résolution DNS (pas de DNS rebinding).
 - CI : Ruff, Bandit, pip-audit, npm audit, Semgrep, Trivy (dépendances, secrets et configurations), actions épinglées par SHA. Chaque lundi, scan planifié des CVE (pip-audit, OSV-Scanner, npm audit, Trivy) et des secrets de tout l'historique (gitleaks). Dependabot propose les mises à jour.
 
-Le détail des réglages, des protections et de la gestion des certificats est dans la page [Sécurité](https://github.com/oolphin/mind-mapper/wiki/Sécurité) du wiki.
+Le détail des réglages, des protections et de la gestion des certificats est dans la page [Sécurité](https://github.com/LAB-INF0/mind-mapper/wiki/Sécurité) du wiki.

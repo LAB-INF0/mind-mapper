@@ -13,7 +13,7 @@ Vous gardez la paternité de votre travail, et votre nom reste dans l'historique
 
 ## Signaler un bug ou proposer une idée
 
-Passez par les [modèles d'issues](https://github.com/oolphin/mind-mapper/issues/new/choose) :
+Passez par les [modèles d'issues](https://github.com/LAB-INF0/mind-mapper/issues/new/choose) :
 
 - **Bug** : ce que vous avez fait, ce que vous attendiez, ce qui s'est passé, la version (`/opt/mind-mapper/VERSION` sur un serveur) et la distribution.
 - **Idée** : décrivez l'intervention que vous menez et ce qui vous manque. Une situation réelle (« on remplace 40 switchs sur 3 sites en une nuit ») aide plus qu'une solution toute faite.
@@ -72,9 +72,9 @@ La CI relance tout ça, plus Semgrep, Trivy et l'installation complète sur Debi
 
 ## Documentation
 
-La documentation vit dans le [wiki](https://github.com/oolphin/mind-mapper/wiki). Ses pages sont rangées dans le dossier `wiki/` du dépôt et publiées automatiquement à chaque fusion sur `main` : corrigez-les là, dans la même pull request que le code qu'elles décrivent. Une modification faite directement dans le wiki serait écrasée à la publication suivante.
+La documentation vit dans le [wiki](https://github.com/LAB-INF0/mind-mapper/wiki). Ses pages sont rangées dans le dossier `wiki/` du dépôt et publiées automatiquement à chaque fusion sur `main` : corrigez-les là, dans la même pull request que le code qu'elles décrivent. Une modification faite directement dans le wiki serait écrasée à la publication suivante.
 
-Les images de démonstration restent dans `docs/captures/`. Elles se refont automatiquement à partir du jeu de démonstration, la marche à suivre est dans [docs/captures/outils/LISEZMOI.md](docs/captures/outils/LISEZMOI.md). Dans le wiki, une image s'affiche avec son adresse complète : `https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/nom.png`.
+Les images de démonstration restent dans `docs/captures/`. Elles se refont automatiquement à partir du jeu de démonstration, la marche à suivre est dans [docs/captures/outils/LISEZMOI.md](docs/captures/outils/LISEZMOI.md). Dans le wiki, une image s'affiche avec son adresse complète : `https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/nom.png`.
 
 ## Contact
 

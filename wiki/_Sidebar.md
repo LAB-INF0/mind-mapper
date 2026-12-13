@@ -42,8 +42,8 @@
 
 **Développer**
 - [Architecture](Architecture)
-- [Contribuer](https://github.com/oolphin/mind-mapper/blob/main/CONTRIBUTING.md)
-- [Refaire les captures](https://github.com/oolphin/mind-mapper/blob/main/docs/captures/outils/LISEZMOI.md)
+- [Contribuer](https://github.com/LAB-INF0/mind-mapper/blob/main/CONTRIBUTING.md)
+- [Refaire les captures](https://github.com/LAB-INF0/mind-mapper/blob/main/docs/captures/outils/LISEZMOI.md)
 
 **English**
 - [Overview](English)

@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/jour-j.png" alt="Écran jour J : heure, temps écoulé, fin de fenêtre, point de non-retour, avancement, tâche bloquée en rouge et carte de chaque personne">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/jour-j.png" alt="Écran jour J : heure, temps écoulé, fin de fenêtre, point de non-retour, avancement, tâche bloquée en rouge et carte de chaque personne">
 
 Le bouton **Jour J**, en haut à droite, ouvre l'écran de la nuit d'intervention. Il occupe toute la fenêtre, reste sombre quel que soit le thème (on le regarde souvent dans une salle peu éclairée ou sur un écran projeté), et se relit tout seul toutes les cinq secondes. « Plein écran » le passe en vrai plein écran, Échap ou « Fermer » le referme.
 

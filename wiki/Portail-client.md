@@ -1,6 +1,6 @@
 Le client veut savoir où en est son intervention, sans avoir à appeler le chef de projet, et sans qu'on lui ouvre un compte. Le portail client lui donne une page à lui, en lecture seule : l'avancement, les phases, les jalons, les recettes et les documents qu'on a choisi de lui montrer. S'il en a le droit, il y signe aussi la recette.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/portail-client.png" alt="Portail client de l'intervention NTE-DC27 : 29 % d'avancement, phases avec leur barre, jalons datés, recettes avec bouton Signer la recette, documents publiés" width="720">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/portail-client.png" alt="Portail client de l'intervention NTE-DC27 : 29 % d'avancement, phases avec leur barre, jalons datés, recettes avec bouton Signer la recette, documents publiés" width="720">
 
 ## Ce que le client voit, et ce qu'il ne voit pas
 
@@ -19,7 +19,7 @@ Il ne voit pas les personnes ni les équipes, les check-lists, le détail des t�
 
 Dans l'onglet **Membres** de l'intervention, la carte **Portail client** est visible des chefs de projet et des administrateurs.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/portail-equipe.png" alt="Carte Portail client dans l'onglet Membres : lien à copier pour Claire Martin, liste des accès invités avec leurs droits et leur expiration, formulaire de nouvel accès, documents publiés" width="720">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/portail-equipe.png" alt="Carte Portail client dans l'onglet Membres : lien à copier pour Claire Martin, liste des accès invités avec leurs droits et leur expiration, formulaire de nouvel accès, documents publiés" width="720">
 
 Pour chaque accès on indique :
 
@@ -51,7 +51,7 @@ Il faut le droit de gérer les livrables pour ajouter ou retirer un document ; t
 
 Si l'accès a le droit de signer, chaque recette **À recetter** porte un bouton **Signer la recette** sur le portail. Le client choisit sa décision (validée, validée avec réserves, refusée), ajoute ses réserves avec leur gravité, un commentaire, puis tape son nom et sa fonction et coche « Je signe cette décision au nom de ma société ».
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/portail-signature.png" alt="Formulaire de signature sur le portail : décision Validé avec réserves, une réserve mineure, nom et fonction du signataire, case d'engagement, bouton Signer" width="560">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/portail-signature.png" alt="Formulaire de signature sur le portail : décision Validé avec réserves, une réserve mineure, nom et fonction du signataire, case d'engagement, bouton Signer" width="560">
 
 Les règles sont celles de la [Recette](Recette) : un refus doit être motivé, une validation avec réserves doit en porter au moins une. La décision est enregistrée exactement comme celle d'un valideur interne, avec en plus le nom tapé par le client. Dans l'application, la recette indique « Signée sur le portail client par Claire Martin, DSI Groupe Atlantique », et le procès-verbal reprend ce nom avec la mention « (client) ». Le demandeur et les chefs de projet sont prévenus comme d'habitude.
 

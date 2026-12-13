@@ -5,7 +5,7 @@ Avec la connexion unique, on entre dans Mind Mapper avec le compte de son organi
 
 C'est en option. Les comptes locaux et les comptes [RADIUS](RADIUS) continuent de fonctionner à côté, et on peut déclarer jusqu'à huit fournisseurs. Tout se règle dans l'onglet **SSO**, réservé aux administrateurs.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/connexion-sso.png" alt="Écran de connexion avec le bouton « Se connecter avec Annuaire Démo » au-dessus du formulaire mot de passe" width="720">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/connexion-sso.png" alt="Écran de connexion avec le bouton « Se connecter avec Annuaire Démo » au-dessus du formulaire mot de passe" width="720">
 
 ## Avant de commencer
 
@@ -13,7 +13,7 @@ Renseignez l'**adresse publique de l'application** en haut de l'onglet, par exem
 
 Chaque fournisseur a un **identifiant** court (`entra`, `keycloak`, `adfs`…). Il apparaît dans les adresses de retour : changez-le avant de déclarer l'application chez le fournisseur, pas après.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/sso-admin.png" alt="Onglet SSO : fournisseur OpenID Connect « Annuaire Démo », adresse de redirection à copier, règles de groupes vers administrateur et équipe, vérification réussie" width="640">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/sso-admin.png" alt="Onglet SSO : fournisseur OpenID Connect « Annuaire Démo », adresse de redirection à copier, règles de groupes vers administrateur et équipe, vérification réussie" width="640">
 
 ## OpenID Connect
 
@@ -80,7 +80,7 @@ Deux boutons sous chaque fournisseur :
 - **Vérifier la configuration** contacte le fournisseur et liste ce qui va et ce qui ne va pas : découverte, algorithmes, clés publiques, PKCE pour OpenID Connect ; certificat (avec sa date d'expiration), adresse de connexion et algorithmes pour SAML. Rien n'est enregistré.
 - **Essai complet avec un compte** fait un vrai aller-retour chez le fournisseur, avec le compte de votre choix (ouvrez une fenêtre de navigation privée si vous voulez en prendre un autre que le vôtre). Au retour, l'application affiche ce qu'elle a reçu (identifiant, adresse, nom, groupes) et ce qu'elle en ferait : compte retrouvé, lié ou créé, droits d'administration, équipes. L'essai ne crée rien, n'ouvre aucune session et ne change aucun droit.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/sso-essai.png" alt="Résultat d'un essai complet : identité reçue, groupes mm-admins et reseau, décision « compte créé », administrateur, équipe Infra Nantes" width="640">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/sso-essai.png" alt="Résultat d'un essai complet : identité reçue, groupes mm-admins et reseau, décision « compte créé », administrateur, équipe Infra Nantes" width="640">
 
 Faites l'essai avant de cocher « Proposer ce fournisseur à la connexion » : tant que la case est décochée, le bouton n'apparaît pas sur l'écran de connexion.
 

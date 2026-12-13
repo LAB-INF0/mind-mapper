@@ -4,7 +4,7 @@ Ce guide couvre deux choses qui vont ensemble : l'onglet **Journaux**, où l'adm
 
 Il n'apparaît qu'aux administrateurs. En haut, quatre chiffres sur les dernières 24 heures : échecs de connexion, connexions refusées parce que l'identifiant était bloqué, verrouillages, erreurs du serveur. Un clic sur l'un d'eux ouvre directement la liste correspondante.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/journaux-connexions.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/journaux-connexions.png" alt="Onglet Journaux, liste des connexions avec l'adresse et le navigateur" width="900"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/journaux-connexions.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/journaux-connexions.png" alt="Onglet Journaux, liste des connexions avec l'adresse et le navigateur" width="900"></picture>
 
 Cinq sources, présentées de la même façon (date, niveau, événement, compte, adresse, message) :
 
@@ -18,7 +18,7 @@ Cinq sources, présentées de la même façon (date, niveau, événement, compte
 
 Les filtres se combinent : recherche libre, période (dernière heure, 24 heures, 7 jours, 30 jours, tout, ou dates choisies), niveau, compte, adresse IP, type d'événement. Un clic sur un compte ou une adresse dans la liste filtre dessus, pratique pour suivre une IP suspecte d'une source à l'autre. Un clic sur une ligne déplie son détail (valeurs avant et après pour un réglage, trace pour une erreur). « Suivre en direct » recharge la liste toutes les 15 secondes.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/journaux-securite.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/journaux-securite.png" alt="Journal de sécurité avec une ligne dépliée" width="900"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/journaux-securite.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/journaux-securite.png" alt="Journal de sécurité avec une ligne dépliée" width="900"></picture>
 
 **Export.** Les boutons Exporter CSV et Exporter JSON reprennent exactement les filtres affichés (100 000 lignes au plus). Le CSV s'ouvre directement dans Excel, accents compris, et une cellule qui commencerait par `=`, `+`, `-` ou `@` est neutralisée pour qu'aucune formule ne s'exécute à l'ouverture. Chaque export est lui-même noté au journal d'audit.
 
@@ -55,7 +55,7 @@ Une fois activé, les nouvelles lignes partent toutes les 10 secondes. L'histori
 
 Il existait déjà un blocage automatique après 5 échecs, mais ses seuils ne se réglaient que dans `api.env`. Ils se règlent maintenant dans **Serveur > Sécurité**, rubrique **Verrouillage des comptes**, avec ressaisie du mot de passe.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/verrouillage.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/verrouillage.png" alt="Comptes verrouillés et règles de verrouillage dans l'écran Sécurité" width="640"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/verrouillage.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/verrouillage.png" alt="Comptes verrouillés et règles de verrouillage dans l'écran Sécurité" width="640"></picture>
 
 - **Échecs avant blocage** (5 par défaut, entre 3 et 50) et **durée du premier blocage** (15 minutes).
 - **Doubler la durée** à chaque nouvelle série d'échecs, jusqu'à la durée maximale (24 heures). Décoché, chaque blocage dure le même temps. La ligne « Progression » montre ce que donne la règle : 15 min, 30 min, 1 h, 2 h…

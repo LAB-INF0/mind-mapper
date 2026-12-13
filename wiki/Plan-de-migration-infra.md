@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/modele-infra.png" alt="Onglet Modèles : le plan de migration, déménagement ou intégration avec ses blocs à cocher">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/modele-infra.png" alt="Onglet Modèles : le plan de migration, déménagement ou intégration avec ses blocs à cocher">
 
 **Un plan complet, prêt à partir.** L'onglet **Modèles** propose, au-dessus de votre bibliothèque, un modèle fourni avec l'application : « Plan de migration, déménagement ou intégration d'infrastructure ». Il reprend ce qu'on fait sur un vrai chantier système et réseau, du cadrage jusqu'au passage en MCO, avec pour chaque tâche qui la fait, quand et comment.
 

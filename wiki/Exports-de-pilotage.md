@@ -7,7 +7,7 @@ Pour un comité de validation, un point de pilotage ou un client qui veut « un 
 | **Présentation (.pptx)** | Préparer la séance dans PowerPoint : diapositives modifiables, graphiques natifs, page des décisions attendues |
 | **Tâches en CSV** | Reprendre les lignes dans un autre outil |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/export-menu.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/export-menu.png" alt="Vue Arbre filtrée sur les tâches pas terminées, menu Exporter ouvert : ce qui est affiché (16 tâches) ou toute l'intervention, puis Excel, PDF, PowerPoint et CSV" width="720"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/export-menu.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/export-menu.png" alt="Vue Arbre filtrée sur les tâches pas terminées, menu Exporter ouvert : ce qui est affiché (16 tâches) ou toute l'intervention, puis Excel, PDF, PowerPoint et CSV" width="720"></picture>
 
 ## Ce qui part dans le fichier
 
@@ -21,7 +21,7 @@ Les dates sont écrites à l'heure de votre navigateur, et les textes dans la la
 
 ## Le classeur Excel
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/exports/classeur-synthese.png" alt="Feuille Synthèse du classeur : indicateurs, dates clés, anneau des statuts, barres par phase, charge par intervenant" width="720">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/exports/classeur-synthese.png" alt="Feuille Synthèse du classeur : indicateurs, dates clés, anneau des statuts, barres par phase, charge par intervenant" width="720">
 
 | Feuille | Contenu |
 |---|---|
@@ -43,7 +43,7 @@ Une tâche confiée à deux intervenants compte pour chacun dans « Par interven
 
 ## Le dossier PDF
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/exports/dossier-pdf.png" alt="Quatre pages du dossier de pilotage : synthèse, points d'attention et jalons, planning, risques" width="720">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/exports/dossier-pdf.png" alt="Quatre pages du dossier de pilotage : synthèse, points d'attention et jalons, planning, risques" width="720">
 
 En A4 paysage, dans l'ordre : la synthèse (indicateurs, anneau des statuts, avancement par phase, dates clés), les intervenants et les équipes avec le croisement statut × priorité, les points d'attention et les jalons, la recette (s'il y en a une), le planning (une page tous les 30 lignes, ligne rouge à l'heure de l'export, fenêtre d'intervention en fond), les risques avec leur matrice, la carte dessinée telle qu'elle est disposée dans l'application, le tableau des tâches avec les colonnes de la vue, et une page « Décisions attendues » à remplir en séance. Le numéro de page et le copyright sont en pied de page.
 
@@ -51,7 +51,7 @@ Le PDF est fabriqué sur le serveur par le même moteur que le rapport d'interve
 
 ## La présentation PowerPoint
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/exports/presentation.png" alt="Six diapositives : couverture, synthèse, avancement par phase, planning, risques, carte" width="720">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/exports/presentation.png" alt="Six diapositives : couverture, synthèse, avancement par phase, planning, risques, carte" width="720">
 
 Format 16:9, dans le thème choisi (voir [Thèmes des exports](Thèmes-des-exports)) : couverture, synthèse, avancement par phase, charge par intervenant, planning, points d'attention, recette, risques, carte, tâches (14 lignes par diapositive) et décisions attendues.
 

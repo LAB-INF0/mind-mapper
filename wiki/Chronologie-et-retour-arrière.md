@@ -2,7 +2,7 @@
 
 La colonne de gauche est un arbre : la flèche devant une phase ou une tâche maître la replie, et sa barre de synthèse reste visible (une dépendance vers une tâche cachée se raccroche alors à sa phase). À droite de chaque nom, l'avancement en pourcentage. Le bouton **Noms** écrit les personnes affectées au bout de chaque barre, le responsable en premier. La liste **Échelle** change la graduation : « Ajustée » fait tenir toute la période dans la largeur, « Heures », « Jours », « Semaines » et « Mois » donnent une largeur fixe à chaque unité et l'on fait défiler ; − et + zooment par-dessus. Ces choix, comme les branches repliées, sont gardés par le navigateur.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/chronologie.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/chronologie.png" alt="Chronologie de la nuit de bascule : phase Cadrage repliée, pourcentages à côté des noms, personnes au bout des barres, chemin critique en rouge"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/chronologie.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/chronologie.png" alt="Chronologie de la nuit de bascule : phase Cadrage repliée, pourcentages à côté des noms, personnes au bout des barres, chemin critique en rouge"></picture>
 
 **Retour arrière et point de non-retour.** Chaque tâche a une partie Retour arrière : ce qu'on fait pour revenir à l'état d'avant, et combien de temps ça prend. On coche « Point de non-retour » sur la tâche après laquelle on ne peut plus reculer, la bascule du routage WAN par exemple. Elle apparaît en rouge sur la carte et un trait rouge la marque dans le Gantt. Sous le Gantt, le plan de retour arrière liste ce qui est fait avant ce point, en commençant par le plus récent, avec la durée totale et l'heure limite pour décider en restant dans la fenêtre. Une tâche sans étape de retour est signalée en rouge, pour qu'on l'écrive avant la nuit. Le technicien voit tout cela mais seul le chef de projet le modifie.
 
@@ -14,7 +14,7 @@ Dans la barre de la Chronologie, le bouton **Figer…** ouvre la liste des réf�
 
 Une intervention garde jusqu'à 20 références : celle du lancement, celle d'après le comité, celle d'après le report… L'une d'elles est **principale** : c'est elle que la Chronologie compare par défaut. La liste « Référence » dans la barre permet d'en choisir une autre, ou « Aucune » pour ne plus rien comparer. Ce choix reste dans le navigateur.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/reference-figer.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/reference-figer.png" alt="Chronologie avec la liste des plannings de référence ouverte : formulaire pour figer et référence principale"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/reference-figer.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/reference-figer.png" alt="Chronologie avec la liste des plannings de référence ouverte : formulaire pour figer et référence principale"></picture>
 
 Avec une référence choisie :
 
@@ -22,6 +22,6 @@ Avec une référence choisie :
 - sur le graphique, un cadre en pointillés montre où se trouvait chaque tâche décalée dans la référence, et l'écart de fin s'affiche au bout de la barre (en rouge si c'est plus tard, en vert si c'est plus tôt). Une tâche ajoutée depuis porte la mention « nouvelle » ;
 - l'infobulle d'une barre donne les dates de la référence et les écarts de début et de fin.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/reference-glissements.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/reference-glissements.png" alt="Barres de la nuit de bascule avec leur position dans la référence en pointillés et les écarts +30 min et +1 h"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/reference-glissements.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/reference-glissements.png" alt="Barres de la nuit de bascule avec leur position dans la référence en pointillés et les écarts +30 min et +1 h"></picture>
 
 La comparaison se fait sur le planning prévu : en mode « Recalé sur maintenant », elle est masquée, parce que ce mode décale déjà tout ce qui n'est pas fini.

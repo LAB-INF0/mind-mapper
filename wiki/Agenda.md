@@ -1,8 +1,8 @@
 Les dates de l'intervention vivent dans Mind Mapper, mais la journée de chacun vit dans Outlook ou Google Agenda. Plutôt que de recopier les tâches, on abonne son agenda à un flux : il se met à jour tout seul.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/agenda.png">
-  <img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/agenda.png" alt="Rubrique Agenda du compte : un flux « Mes tâches » et un flux d'intervention, avec le bouton Copier le lien et les actions Renouveler et Révoquer" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/agenda.png">
+  <img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/agenda.png" alt="Rubrique Agenda du compte : un flux « Mes tâches » et un flux d'intervention, avec le bouton Copier le lien et les actions Renouveler et Révoquer" width="900">
 </picture>
 
 ## Créer un flux

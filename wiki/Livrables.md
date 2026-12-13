@@ -1,6 +1,6 @@
 À la fin d'une intervention, on rend des documents : le dossier d'architecture technique (DAT), le dossier d'exploitation (DEX), la procédure de retour arrière, la fiche de changement. La plupart du contenu existe déjà dans Mind Mapper : les phases et les tâches, les plans d'adressage, les équipements, les check-lists, les risques, le déroulé du retour arrière. L'onglet **Livrables** part d'un modèle, le remplit avec tout ça, et vous laisse retoucher le texte avant de livrer en PDF ou en Word.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/livrables-editeur.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/livrables-editeur.png" alt="Le DAT du datacenter de Nantes Est ouvert : texte du modèle avec ses champs à gauche, aperçu rempli par l'intervention à droite, avec le tableau des phases"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/livrables-editeur.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/livrables-editeur.png" alt="Le DAT du datacenter de Nantes Est ouvert : texte du modèle avec ses champs à gauche, aperçu rempli par l'intervention à droite, avec le tableau des phases"></picture>
 
 ## Les modèles fournis
 
@@ -43,7 +43,7 @@ Les boutons **PDF** et **Word** téléchargent le document rempli avec les donn�
 
 Le fichier commence par une page de garde avec un cartouche (document, intervention, version, statut, date, auteur), puis le contenu. Le numéro de page et le nom de l'intervention sont en pied de page. Le Word utilise de vrais styles de titres : la table des matières de Word fonctionne dessus.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/exports/dat-livrable.png" alt="Les deux premières pages du DAT en PDF : page de garde rose avec le cartouche, objet du document, périmètre avec le tableau des phases, plans d'adressage et tableau des équipements">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/exports/dat-livrable.png" alt="Les deux premières pages du DAT en PDF : page de garde rose avec le cartouche, objet du document, périmètre avec le tableau des phases, plans d'adressage et tableau des équipements">
 
 ## Modifier les modèles (administrateur)
 
