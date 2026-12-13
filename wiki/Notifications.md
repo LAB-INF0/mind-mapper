@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/notifications.png" alt="Cloche ouverte avec deux notifications : une tâche terminée et une tâche bloquée">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/notifications.png" alt="Cloche ouverte avec deux notifications : une tâche terminée et une tâche bloquée">
 
 Huit événements donnent lieu à une notification :
 

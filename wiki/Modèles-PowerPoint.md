@@ -1,6 +1,6 @@
 Beaucoup d'entreprises ont déjà leur modèle PowerPoint : le fond, le logo en bas à droite, la police maison, les couleurs de la charte. Plutôt que de refaire tout ça à la main dans un thème, on importe ce modèle tel quel, et les présentations exportées sont construites dessus.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/exports/modele-societe.png" alt="Présentation exportée sur le modèle fictif Ardent Réseaux : couverture bleu marine avec le logo, puis synthèse, avancement par phase, planning, risques et tâches, chacune avec le bandeau bleu et orange à gauche et le logo en bas à droite" width="900">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/exports/modele-societe.png" alt="Présentation exportée sur le modèle fictif Ardent Réseaux : couverture bleu marine avec le logo, puis synthèse, avancement par phase, planning, risques et tâches, chacune avec le bandeau bleu et orange à gauche et le logo en bas à droite" width="900">
 
 *Ci-dessus, la présentation de l'intervention de démonstration sur « Ardent Réseaux », une société inventée pour les captures. Son modèle est fabriqué par `docs/captures/outils/modele-societe.py`.*
 
@@ -21,7 +21,7 @@ Si le modèle contient des diapositives d'exemple, elles sont retirées à l'exp
 
 Dans **Administration > Personnalisation**, la rubrique **Modèles PowerPoint de la société** se trouve juste sous les thèmes.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/modeles-powerpoint-personnalisation.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/modeles-powerpoint-personnalisation.png" alt="Rubrique Modèles PowerPoint de la société : le modèle Ardent Réseaux 2027 marqué par défaut, ses dispositions de couverture et de pages, le panneau clair, les informations du fichier et sa miniature" width="760"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/modeles-powerpoint-personnalisation.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/modeles-powerpoint-personnalisation.png" alt="Rubrique Modèles PowerPoint de la société : le modèle Ardent Réseaux 2027 marqué par défaut, ses dispositions de couverture et de pages, le panneau clair, les informations du fichier et sa miniature" width="760"></picture>
 
 - **Importer un modèle** : un fichier `.potx` (modèle) ou `.pptx` (présentation déjà aux couleurs de l'entreprise). Le nom proposé vient du nom du fichier ; on le change ensuite avec **Renommer**.
 - **Utiliser par défaut** : les exports se font sur ce modèle quand personne n'a rien choisi. Pour revenir à un thème par défaut, on clique sur **Utiliser par défaut** dans la rubrique des thèmes.
@@ -48,7 +48,7 @@ Sur un fond sombre ou très décoré, les tableaux et les graphiques se liraient
 
 Les modèles apparaissent en tête du choix de présentation, dans le bouton **Exporter** de chaque vue, au-dessus des thèmes. Le choix est retenu par le navigateur comme pour un thème, et il sert aussi au rapport et au procès-verbal de recette.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/modeles-powerpoint-menu.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/modeles-powerpoint-menu.png" alt="Menu Exporter : la vignette du modèle Ardent Réseaux 2027 sélectionnée au-dessus des thèmes, avec une note qui explique que le PDF et l'Excel prennent sa couleur principale" width="420"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/modeles-powerpoint-menu.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/modeles-powerpoint-menu.png" alt="Menu Exporter : la vignette du modèle Ardent Réseaux 2027 sélectionnée au-dessus des thèmes, avec une note qui explique que le PDF et l'Excel prennent sa couleur principale" width="420"></picture>
 
 ## Les fichiers refusés
 

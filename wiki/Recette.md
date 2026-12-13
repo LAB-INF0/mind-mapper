@@ -1,6 +1,6 @@
 Une tâche terminée n'est pas forcément une tâche acceptée. La recette, c'est le moment où quelqu'un d'autre que celui qui a fait le travail le regarde et dit « c'est bon », « c'est bon, mais il reste ça » ou « ça ne va pas ». Mind Mapper garde la trace de ces décisions, à trois niveaux : une tâche (ou un jalon), une phase, ou l'intervention entière.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/recette-vue.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/recette-vue.png" alt="Vue Recette de l'intervention NTE-DC27 : compteurs par état, recette de l'intervention, liste des recettes avec une tâche validée, une validée avec réserves et deux en attente"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/recette-vue.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/recette-vue.png" alt="Vue Recette de l'intervention NTE-DC27 : compteurs par état, recette de l'intervention, liste des recettes avec une tâche validée, une validée avec réserves et deux en attente"></picture>
 
 ## Les quatre états
 
@@ -21,7 +21,7 @@ La demande peut porter un mot pour le valideur (« les 42 VM ont redémarré, ca
 
 Il faut pouvoir faire avancer l'intervention (technicien, chef de projet, administrateur) pour demander une recette. Tant qu'elle n'est pas tranchée, le demandeur ou un chef de projet peut changer les valideurs ou annuler la demande.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/recette-panneau.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/recette-panneau.png" alt="Panneau de la tâche Câblage des baies : recette validée avec réserves, une réserve levée et une réserve majeure encore ouverte" width="480"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/recette-panneau.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/recette-panneau.png" alt="Panneau de la tâche Câblage des baies : recette validée avec réserves, une réserve levée et une réserve majeure encore ouverte" width="480"></picture>
 
 ## Qui peut valider
 
@@ -60,7 +60,7 @@ Une demande prévient les valideurs (ou les chefs de projet s'il n'y en a pas). 
 
 Le bouton **Procès-verbal PDF** de la vue Recette produit un procès-verbal à remettre au client : la fiche de l'intervention, le bilan (validées, avec réserves, refusées, en attente, réserves à lever), puis chaque recette avec qui l'a demandée, qui l'a tranchée et quand, le mot de la demande, le commentaire de la décision et le tableau des réserves. Le document se termine par le cadre de signature habituel. Il suit la langue de l'interface, le fuseau du navigateur et la Personnalisation (nom, logo, couleur), comme le rapport.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/exports/pv-recette.png" alt="Première page du procès-verbal de recette de NTE-DC27" width="60%">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/exports/pv-recette.png" alt="Première page du procès-verbal de recette de NTE-DC27" width="60%">
 
 La même section est ajoutée au [rapport d'intervention](Rapport-et-modèles) dès qu'il y a au moins une recette, juste avant les signatures.
 

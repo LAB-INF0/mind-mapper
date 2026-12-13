@@ -1,6 +1,6 @@
 Sur une grosse intervention, on finit par avoir quarante tuiles à l'écran. Une couleur par phase, ou une couleur pour tout ce qui touche au réseau, et l'œil retrouve tout de suite où il en est. Mind Mapper laisse choisir une couleur pour chaque phase, tâche, sous-tâche ou jalon, et pour l'intervention elle-même.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/couleurs-carte.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/couleurs-carte.png" alt="Carte de NTE-DC27 : la phase Préparation en ambre, ses tâches légèrement teintées, la tâche Plan de retour arrière en rouge"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/couleurs-carte.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/couleurs-carte.png" alt="Carte de NTE-DC27 : la phase Préparation en ambre, ses tâches légèrement teintées, la tâche Plan de retour arrière en rouge"></picture>
 
 ## Choisir une couleur
 
@@ -12,7 +12,7 @@ Sélectionnez la tâche (ou la phase) : dans le panneau, la ligne **Couleur** ou
 - **Autre couleur** : le sélecteur du navigateur, ou un code tapé ou collé, puis **Appliquer**. Le code peut s'écrire en hex (`#1a63c4`, `#16c`), en RGB (`rgb(26, 99, 196)` ou simplement `26, 99, 196`) ou en HSL (`hsl(214, 77%, 44%)`). Quelques noms passent aussi : rouge, marine, corail…
 - **Sans couleur**, pour la retirer.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/couleurs-choix.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/couleurs-choix.png" alt="Fenêtre de choix de couleur ouverte depuis le panneau de la tâche : palette, couleur libre, bouton Sans couleur"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/couleurs-choix.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/couleurs-choix.png" alt="Fenêtre de choix de couleur ouverte depuis le panneau de la tâche : palette, couleur libre, bouton Sans couleur"></picture>
 
 On peut aussi colorer sans ouvrir le panneau : dans les vues **Liste** et **Arbre**, une pastille apparaît devant le nom au survol de la ligne. La couleur de l'intervention se choisit avec la pastille à gauche de son nom, en haut de l'écran.
 
@@ -41,9 +41,9 @@ Dans le panneau, une tâche qui hérite d'une couleur l'indique (« comme « Pr�
 
 La couleur de statut (bande à gauche des tuiles, pastilles d'état) ne change pas : la couleur de repérage s'ajoute, elle ne remplace rien.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/couleurs-arbre.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/couleurs-arbre.png" alt="Vue Arbre avec une couleur par phase et les tâches qui la reprennent"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/couleurs-arbre.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/couleurs-arbre.png" alt="Vue Arbre avec une couleur par phase et les tâches qui la reprennent"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/couleurs-tableau.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/couleurs-tableau.png" alt="Vue Tableau : cartes teintées à la couleur de leur phase"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/couleurs-tableau.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/couleurs-tableau.png" alt="Vue Tableau : cartes teintées à la couleur de leur phase"></picture>
 
 ## Thème clair, thème sombre
 
@@ -67,9 +67,9 @@ Dans **Personnalisation > Couleurs des tâches**, on règle ce que la fenêtre d
 
 Rien ne change tant qu'on n'a pas cliqué sur **Enregistrer**, et **Revenir à l'origine** remet le jeu Vive, sans couleur d'organisation. Les couleurs de l'organisation sont aussi proposées pour la couleur principale du thème.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/personnalisation-couleurs.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/personnalisation-couleurs.png" alt="Rubrique Couleurs des tâches : choix du jeu de couleurs, quatre couleurs de l'organisation affichées en RGB avec leur nom, zone pour en coller plusieurs"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/personnalisation-couleurs.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/personnalisation-couleurs.png" alt="Rubrique Couleurs des tâches : choix du jeu de couleurs, quatre couleurs de l'organisation affichées en RGB avec leur nom, zone pour en coller plusieurs"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/couleurs-organisation.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/couleurs-organisation.png" alt="Fenêtre de choix d'une tâche avec le jeu adapté au daltonisme et les couleurs de l'organisation en dessous"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/couleurs-organisation.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/couleurs-organisation.png" alt="Fenêtre de choix d'une tâche avec le jeu adapté au daltonisme et les couleurs de l'organisation en dessous"></picture>
 
 ## Détails techniques
 

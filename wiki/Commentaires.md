@@ -1,8 +1,8 @@
 Une question sur une tâche, une précision du câbleur, la capture de la baie ou la config du switch : tout ça finissait dans un mail ou dans Teams, loin de la tâche. Chaque tâche a maintenant son fil de commentaires, avec des pièces jointes et des mentions.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/commentaires.png">
-  <img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/commentaires.png" alt="Panneau d'une tâche avec trois commentaires : un schéma de câblage en vignette, un PDF et un fichier de configuration joints, et des mentions surlignées" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/commentaires.png">
+  <img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/commentaires.png" alt="Panneau d'une tâche avec trois commentaires : un schéma de câblage en vignette, un PDF et un fichier de configuration joints, et des mentions surlignées" width="900">
 </picture>
 
 ## Écrire

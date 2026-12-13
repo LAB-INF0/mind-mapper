@@ -1,8 +1,8 @@
-<p align="center"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/banniere.svg" alt="Mind Mapper : préparer, piloter et clôturer vos interventions d'infrastructure" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/banniere.svg" alt="Mind Mapper : préparer, piloter et clôturer vos interventions d'infrastructure" width="100%"></p>
 
 Bienvenue dans la documentation de **Mind Mapper**, l'application qui met toute une intervention d'infrastructure sur une seule carte : phases, tâches, qui fait quoi, check-lists, chronologie, plan de retour arrière, rapport final.
 
-La page du [dépôt](https://github.com/oolphin/mind-mapper) présente l'application en images. Ici, on entre dans le détail. *English speakers: start with [Features](Features) and the [English overview](English).*
+La page du [dépôt](https://github.com/LAB-INF0/mind-mapper) présente l'application en images. Ici, on entre dans le détail. *English speakers: start with [Features](Features) and the [English overview](English).*
 
 ## Par où commencer
 
@@ -51,8 +51,8 @@ La page du [dépôt](https://github.com/oolphin/mind-mapper) présente l'applica
 
 Version 0.1. Ce qui marche aujourd'hui : comptes et droits, mind map dynamique, vues arbre, liste, tableau, calendrier et charge, accueil à widgets, équipes autonomes avec fiche de chaque membre, mode jour J, notifications (application, mail, Teams, webhook), commentaires avec mentions et pièces jointes, rapports planifiés, abonnement d'agenda, chronologie avec chemin critique et plan de retour arrière, check-lists et modèles, vérifications automatiques, palette de commandes, plusieurs personnes par tâche, plan d'adressage contrôlé, création depuis un document, rapport PDF, exports de pilotage (Excel, PDF, PowerPoint, CSV), bibliothèque de modèles, export et import, personnalisation, interface en français et en anglais, connexion RADIUS, connexion unique OIDC et SAML, portail client en lecture seule, accès de secours en ligne de commande, journal d'audit, installation native avec mise à jour et retour arrière automatique.
 
-Ce qui arrive : supervision, livrables, connexion OIDC, lien avec NetBox. Le détail est dans la feuille de route de l'[Architecture](Architecture), et la [maquette](https://github.com/oolphin/mind-mapper/blob/main/prototype/index.html), qui s'ouvre dans un navigateur sans serveur, montre déjà ces écrans.
+Ce qui arrive : supervision, livrables, connexion OIDC, lien avec NetBox. Le détail est dans la feuille de route de l'[Architecture](Architecture), et la [maquette](https://github.com/LAB-INF0/mind-mapper/blob/main/prototype/index.html), qui s'ouvre dans un navigateur sans serveur, montre déjà ces écrans.
 
 ## Contribuer à cette documentation
 
-Les pages de ce wiki sont rangées dans le dossier [`wiki/`](https://github.com/oolphin/mind-mapper/tree/main/wiki) du dépôt et publiées ici à chaque fusion sur `main`. Pour corriger une page, proposez une modification de ce dossier : une modification faite directement dans le wiki serait écrasée à la publication suivante.
+Les pages de ce wiki sont rangées dans le dossier [`wiki/`](https://github.com/LAB-INF0/mind-mapper/tree/main/wiki) du dépôt et publiées ici à chaque fusion sur `main`. Pour corriger une page, proposez une modification de ce dossier : une modification faite directement dans le wiki serait écrasée à la publication suivante.

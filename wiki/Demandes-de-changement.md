@@ -1,6 +1,6 @@
 On ne touche pas au cœur de réseau un mardi à 14 h parce que la tâche est prête. Avant une intervention, quelqu'un décrit ce qui va changer, ce que ça peut casser, comment on revient en arrière, et d'autres disent « d'accord » ou « pas comme ça ». C'est le circuit des demandes de changement (les RFC d'ITIL), et l'onglet **Changements** le porte du brouillon jusqu'au bilan.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/changements-demande.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/changements-demande.png" alt="Onglet Changements de l'intervention NTE-DC27 : trois demandes, la RFC-001 dépliée avec sa description, son analyse d'impact, son retour arrière et les deux avis favorables"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/changements-demande.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/changements-demande.png" alt="Onglet Changements de l'intervention NTE-DC27 : trois demandes, la RFC-001 dépliée avec sa description, son analyse d'impact, son retour arrière et les deux avis favorables"></picture>
 
 ## Une demande, de bout en bout
 
@@ -43,7 +43,7 @@ Dans l'ordre :
 
 Le demandeur ne compte jamais parmi ses propres approbateurs, sauf s'il s'est désigné nommément. L'administrateur peut toujours trancher : s'il n'est pas lui-même approbateur, son avis favorable approuve la demande à lui seul. Un membre du comité qui n'a aucun rôle sur l'intervention voit quand même la demande dans **À approuver** et peut donner son avis ; il ne voit pas le reste de l'intervention.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/changements-avis.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/changements-avis.png" alt="La RFC-002 soumise au CAB : avertissement « le créneau sort des fenêtres de maintenance » et bloc Votre avis avec les boutons Avis favorable et Refuser"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/changements-avis.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/changements-avis.png" alt="La RFC-002 soumise au CAB : avertissement « le créneau sort des fenêtres de maintenance » et bloc Votre avis avec les boutons Avis favorable et Refuser"></picture>
 
 ## Fenêtres de maintenance et périodes de gel
 
@@ -62,7 +62,7 @@ Ces avertissements n'empêchent pas de soumettre : ils sont là pour que les app
 
 Le **Calendrier** montre un mois entier : les fenêtres de maintenance en vert, les périodes de gel hachurées, et les changements avec leur numéro. On peut afficher l'intervention en cours ou toutes celles où l'on a un rôle.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/changements-calendrier.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/changements-calendrier.png" alt="Calendrier de mars 2027 : créneau du vendredi soir chaque semaine, RFC-001 le 12 et 13 mars, RFC-002 le 13 et 14 mars, gel de clôture trimestrielle à partir du 26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/changements-calendrier.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/changements-calendrier.png" alt="Calendrier de mars 2027 : créneau du vendredi soir chaque semaine, RFC-001 le 12 et 13 mars, RFC-002 le 13 et 14 mars, gel de clôture trimestrielle à partir du 26"></picture>
 
 ## Le jour J
 

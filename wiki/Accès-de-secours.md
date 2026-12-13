@@ -68,7 +68,7 @@ Tout se passe dans une seule transaction : soit tout est appliqué, soit rien.
 - La double authentification est retirée si vous l'avez demandé. Un administrateur sans TOTP devra de toute façon la configurer à sa prochaine connexion, avant de pouvoir faire quoi que ce soit.
 - Une ligne **Accès de secours depuis le serveur** est ajoutée au journal d'audit. Elle apparaît en rouge dans **Administration > Sécurité**, avec le compte concerné, le compte système qui a lancé la commande (celui derrière `sudo`), le type de mot de passe, le sort du TOTP et le nombre de sessions fermées. Aucun mot de passe n'y est écrit. Ce journal est en ajout seul : l'application ne peut ni modifier ni effacer cette ligne.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/securite-journal.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/securite-journal.png" alt="Journal de la carte Sécurité : la ligne rouge « Accès de secours depuis le serveur » avec le compte, l'opérateur et ce qui a été fait" width="640"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/securite-journal.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/securite-journal.png" alt="Journal de la carte Sécurité : la ligne rouge « Accès de secours depuis le serveur » avec le compte, l'opérateur et ce qui a été fait" width="640"></picture>
 
 ## Sans question, pour un script
 
@@ -108,7 +108,7 @@ L'ancienne méthode `sudo bash mind-mapper-install.sh --reset-admin --admin-emai
 
 ## Exemple complet
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/acces-secours-terminal.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/acces-secours-terminal.png" alt="L'assistant mind-mapper-secours dans un terminal root : choix du compte, mot de passe généré, TOTP retiré, récapitulatif validé" width="760"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/acces-secours-terminal.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/acces-secours-terminal.png" alt="L'assistant mind-mapper-secours dans un terminal root : choix du compte, mot de passe généré, TOTP retiré, récapitulatif validé" width="760"></picture>
 
 Le même échange, en texte :
 

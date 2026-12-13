@@ -2,7 +2,7 @@ Mind Mapper peut laisser les personnes de l'entreprise se connecter avec leur co
 
 Tout se règle dans l'onglet **RADIUS**, réservé aux administrateurs.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/radius-test.png" alt="Résultat d'un test RADIUS : Access-Accept, Message-Authenticator valide, preuve MS-CHAPv2 vérifiée, groupes et attributs renvoyés par le serveur" width="640">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/radius-test.png" alt="Résultat d'un test RADIUS : Access-Accept, Message-Authenticator valide, preuve MS-CHAPv2 vérifiée, groupes et attributs renvoyés par le serveur" width="640">
 
 ## Ce qu'il faut préparer côté serveur
 

@@ -17,7 +17,7 @@ Chaque personne a deux choses à renseigner.
 
 Une période a un début et une fin à l'heure près : une demi-journée de congé, ou une absence jusqu'à 22 h avant une nuit de bascule, se saisissent telles quelles. Le motif est facultatif et reste privé : seuls ceux qui gèrent les disponibilités de la personne le voient. Les autres voient le type et les dates.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/disponibilites.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/disponibilites.png" alt="Planning des disponibilités sur quatre semaines : Karim d'astreinte, Thomas en congé, Julie à temps partiel, jours non travaillés hachurés"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/disponibilites.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/disponibilites.png" alt="Planning des disponibilités sur quatre semaines : Karim d'astreinte, Thomas en congé, Julie à temps partiel, jours non travaillés hachurés"></picture>
 
 ### Qui peut les modifier
 
@@ -31,11 +31,11 @@ On voit les disponibilités des personnes avec qui l'on travaille : son équipe 
 
 **Au moment d'affecter quelqu'un.** Dans le panneau d'une tâche, la liste « Ajouter un intervenant » indique à côté du nom les personnes absentes pendant la tâche (« absent(e) : congé »). Si une personne déjà affectée est absente, un encadré le dit, avec les dates.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/absence-signalee.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/absence-signalee.png" alt="Panneau de la tâche Mise en supervision : Thomas Lefèvre est en congé pendant la tâche" width="480"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/absence-signalee.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/absence-signalee.png" alt="Panneau de la tâche Mise en supervision : Thomas Lefèvre est en congé pendant la tâche" width="480"></picture>
 
 **Dans la vue Charge.** La capacité n'est plus la même pour tout le monde : une ligne « Capacité » montre ce que chacun peut travailler sur la période, temps partiel et absences déduits, et le pourcentage de charge est calculé dessus. Une case hachurée signale une personne prévue sur une tâche pendant son absence ; le nom d'une personne absente sur une partie de la période est marqué d'un point orange.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/charge-disponibilites.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/charge-disponibilites.png" alt="Vue Charge : ligne Capacité, Julie à quatre jours par semaine, Nicolas absent sur une partie de la période"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/charge-disponibilites.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/charge-disponibilites.png" alt="Vue Charge : ligne Capacité, Julie à quatre jours par semaine, Nicolas absent sur une partie de la période"></picture>
 
 ## Temps passé
 
@@ -44,7 +44,7 @@ Le temps se saisit par personne, par tâche et par jour. Deux façons de faire :
 - **depuis la tâche** : dans le panneau, bloc « Temps passé », bouton « + Saisir du temps ». On indique le jour, la durée (`1h30`, `90` ou `1:30`) et un commentaire si besoin. Saisir deux fois le même jour sur la même tâche additionne les deux ;
 - **depuis la feuille de temps** : **Temps > Feuille de temps** montre la semaine, une ligne par tâche (celles où la personne est affectée et pas terminées, plus celles où elle a déjà du temps cette semaine), une colonne par jour. On tape la durée dans la case puis Entrée ; vider la case l'efface.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/feuille-de-temps.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/feuille-de-temps.png" alt="Feuille de temps de Karim Benali pour la semaine du 8 mars, une ligne par tâche et par intervention"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/feuille-de-temps.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/feuille-de-temps.png" alt="Feuille de temps de Karim Benali pour la semaine du 8 mars, une ligne par tâche et par intervention"></picture>
 
 Le temps se saisit sur les tâches, pas sur les phases ni sur les jalons : une phase additionne ses sous-tâches.
 
@@ -62,7 +62,7 @@ Le prévu d'une tâche, c'est sa durée dans la chronologie multipliée par le n
 
 Le panneau de chaque tâche affiche une barre prévu / réel (verte, orange à partir de 90 %, rouge au-delà de 100 %) et la liste des saisies, que l'on peut modifier ou supprimer. **Temps > Prévu et réel** donne la même chose pour toute l'intervention ouverte, phase par phase, avec le total par personne.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/prevu-reel.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/prevu-reel.png" alt="Prévu et réel de l'intervention NTE-DC27, phase par phase, avec l'écart et la barre de consommation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/prevu-reel.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/prevu-reel.png" alt="Prévu et réel de l'intervention NTE-DC27, phase par phase, avec l'écart et la barre de consommation"></picture>
 
 Une tâche mise à la corbeille garde son temps : il reste compté sur l'intervention (« tâche à la corbeille » dans la feuille de temps), et revient sur la tâche si on la restaure.
 

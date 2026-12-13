@@ -1,6 +1,6 @@
 La présentation qu'on projette en comité, le dossier PDF qu'on envoie au client ou le rapport qu'on laisse après l'intervention n'ont pas forcément à porter les couleurs de l'application. Chaque fichier généré peut prendre un thème : un fond uni, un dégradé, un bandeau, une diagonale de deux couleurs, ou la présentation classique sur fond blanc.
 
-<img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/exports/themes-presentation.png" alt="Couverture et page de synthèse de la présentation PowerPoint dans les six thèmes livrés : Classique, Nuit, Océan, Bandeau ardoise, Diagonale corail et Sobre" width="900">
+<img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/exports/themes-presentation.png" alt="Couverture et page de synthèse de la présentation PowerPoint dans les six thèmes livrés : Classique, Nuit, Océan, Bandeau ardoise, Diagonale corail et Sobre" width="900">
 
 ## Ce que le thème change
 
@@ -17,7 +17,7 @@ Le CSV n'a pas de mise en forme : il n'est pas concerné.
 
 Dans n'importe quelle vue, le bouton **Exporter** montre les thèmes disponibles sous les formats, chacun avec une petite vignette. Celui qu'on choisit est retenu par le navigateur pour les exports suivants, et sert aussi au rapport et au procès-verbal téléchargés depuis leurs écrans.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/themes-export-menu.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/themes-export-menu.png" alt="Menu Exporter : les formats, puis les thèmes en vignettes et « Mes couleurs » ouvert avec un bandeau brique à gauche sur fond crème" width="420"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/themes-export-menu.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/themes-export-menu.png" alt="Menu Exporter : les formats, puis les thèmes en vignettes et « Mes couleurs » ouvert avec un bandeau brique à gauche sur fond crème" width="420"></picture>
 
 **Mes couleurs** part du thème sélectionné et laisse tout ajuster pour soi : style du fond, les deux couleurs, l'accent, le fond sur toutes les pages ou seulement la couverture, la police. Rien n'est enregistré sur le serveur, ça ne change rien pour les autres. L'administrateur peut retirer cette possibilité s'il veut que tout le monde reste dans la charte.
 
@@ -25,7 +25,7 @@ Dans n'importe quelle vue, le bouton **Exporter** montre les thèmes disponibles
 
 Dans **Administration > Personnalisation**, la rubrique **Thèmes des fichiers exportés** liste les thèmes. Un clic sur une vignette ouvre ses réglages, avec l'aperçu de la couverture et d'une page intérieure à droite, qui se met à jour à chaque changement.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/sombre/themes-export-personnalisation.png"><img src="https://raw.githubusercontent.com/oolphin/mind-mapper/main/docs/captures/clair/themes-export-personnalisation.png" alt="Rubrique Thèmes des fichiers exportés : six vignettes, le thème Océan ouvert avec son dégradé bleu, ses couleurs et l'aperçu" width="760"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/sombre/themes-export-personnalisation.png"><img src="https://raw.githubusercontent.com/LAB-INF0/mind-mapper/main/docs/captures/clair/themes-export-personnalisation.png" alt="Rubrique Thèmes des fichiers exportés : six vignettes, le thème Océan ouvert avec son dégradé bleu, ses couleurs et l'aperçu" width="760"></picture>
 
 - **Nouveau thème**, **Dupliquer**, **Supprimer** : on garde au moins un thème, trente au plus.
 - **Utiliser par défaut** : le thème pris quand personne n'a rien choisi, et pour les liens directs.
