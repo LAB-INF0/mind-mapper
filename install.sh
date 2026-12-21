@@ -112,7 +112,7 @@ stage_app() {
   mkdir -p "$stage/app/web" "$stage/app/api"
   tar -C "$repo/api" --exclude '.venv' --exclude '__pycache__' --exclude '*.egg-info' --exclude '.pytest_cache' \
     --exclude '.ruff_cache' --exclude './tests' --exclude '*.db' -cf - . | tar -C "$stage/app/api" -xf -
-  cp -r "$stage/web/dist" "$stage/app/web/dist"
+  cp -R "$stage/web/dist" "$stage/app/web/dist"
   git -C "$repo" describe --tags --always --dirty 2>/dev/null || date +%Y%m%d
 }
 
@@ -198,7 +198,7 @@ uninstall() {
   fi
 
   stamp="$(date +%Y%m%d-%H%M%S)"
-  if (cd / && runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_database WHERE datname='mindmapper'" 2>/dev/null | grep -q 1); then
+  if grep -q 1 <<<"$(cd / && runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_database WHERE datname='mindmapper'" 2>/dev/null)"; then
     log "Dernière sauvegarde de la base"
     final="/root/mind-mapper-derniere-sauvegarde-$stamp.dump"
     (cd / && runuser -u postgres -- pg_dump --format=custom mindmapper) > "$final"
@@ -752,7 +752,7 @@ db_url() { printf 'postgresql+asyncpg://mindmapper:%s@/mindmapper?host=%s&port=%
 ROLLBACK_DIR=/var/lib/mind-mapper-precedent
 OLD_VERSION=""
 if [[ -f $PREFIX/VERSION && -f $ENV_FILE ]] \
-   && (cd / && runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_database WHERE datname='mindmapper'") | grep -q 1; then
+   && grep -q 1 <<<"$(cd / && runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_database WHERE datname='mindmapper'")"; then
   OLD_VERSION="$(cat "$PREFIX/VERSION")"
   log "Mise à jour de la version $OLD_VERSION : sauvegarde avant toute modification"
   PRE_DUMP="/var/backups/mind-mapper/avant-mise-a-jour-$(date +%Y%m%d-%H%M%S).dump"
@@ -807,7 +807,7 @@ SQL
   fi
 }
 
-if ! runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='mindmapper'" | grep -q 1; then
+if ! grep -q 1 <<<"$(runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='mindmapper'")"; then
   log "Création de la base"
   DBPWD="$(openssl rand -hex 24)"
   psql_admin -v pwd="'$DBPWD'" <<'SQL'
@@ -1230,7 +1230,7 @@ EOF
 
 self_signed() {  # certificat provisoire de nginx, refait si le nom du serveur a changé
   install -d -m 755 "$SSL"
-  if [[ -f $SSL/fullchain.pem ]] && openssl x509 -in "$SSL/fullchain.pem" -noout -checkhost "$DOMAIN" 2>/dev/null | grep -q 'does match'; then
+  if [[ -f $SSL/fullchain.pem ]] && grep -q 'does match' <<<"$(openssl x509 -in "$SSL/fullchain.pem" -noout -checkhost "$DOMAIN" 2>/dev/null)"; then
     return 0
   fi
   openssl req -x509 -newkey rsa:3072 -nodes -days 825 -subj "/CN=$DOMAIN" -addext "subjectAltName=DNS:$DOMAIN" \
@@ -1414,7 +1414,7 @@ case "$action" in
     [[ "$(openssl x509 -in "$c" -noout -pubkey)" == "$(openssl pkey -in "$k" -pubout)" ]] \
       || fail "La clé privée ne correspond pas au certificat"
     openssl x509 -in "$c" -noout -checkend 0 >/dev/null || fail "Certificat expiré"
-    if [[ -n $DOMAIN ]] && ! openssl x509 -in "$c" -noout -checkhost "$DOMAIN" | grep -q 'does match'; then
+    if [[ -n $DOMAIN ]] && ! grep -q 'does match' <<<"$(openssl x509 -in "$c" -noout -checkhost "$DOMAIN")"; then
       fail "Le certificat ne couvre pas $DOMAIN"
     fi
     group=root
@@ -1609,7 +1609,7 @@ EOF
 
 custom_cert_warning() {  # après un changement de nom, le certificat déposé peut ne plus convenir
   local c=/etc/ssl/mind-mapper/custom/fullchain.pem
-  if [[ -f $c ]] && ! openssl x509 -in "$c" -noout -checkhost "$DOMAIN" | grep -q 'does match'; then
+  if [[ -f $c ]] && ! grep -q 'does match' <<<"$(openssl x509 -in "$c" -noout -checkhost "$DOMAIN")"; then
     printf '\n  Attention : le certificat déposé dans l'"'"'interface ne couvre pas %s.\n' "$DOMAIN"
     printf '  Déposez-en un nouveau (onglet Serveur) ou revenez au certificat interne.\n'
   fi
