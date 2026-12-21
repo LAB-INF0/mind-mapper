@@ -1,0 +1,16 @@
+# Faux positifs de gitleaks, vérifiés un par un le 21/12/2026.
+# Aucune de ces valeurs n'est un secret réel : on les ignore par empreinte
+# (commit:fichier:règle:ligne) pour garder le scan actif sur tout le reste.
+# Avant d'ajouter une ligne ici, vérifier la valeur et noter pourquoi c'est un faux positif.
+
+# Liste de mots de passe faibles refusés par password_problems() (exemples à bannir).
+5da4f00045f405b558a2782e944487baac5dd142:api/app/security.py:generic-api-key:17
+
+# Mot de passe saisi dans le test CI de la commande de secours, sur une machine jetable.
+b620c1ae4f48faee266e29f7f9e167c1cced6a76:.github/scripts/check_secours.py:generic-api-key:17
+
+# Nouveau mot de passe d'un compte de test (test de ressaisie fausse).
+a8d161fd268c147449a5a7df03e19eb56370ba5e:api/tests/test_securite.py:generic-api-key:133
+
+# Mot de passe d'un fichier PFX fabriqué pendant le test d'import TLS.
+a8d161fd268c147449a5a7df03e19eb56370ba5e:api/tests/test_tls.py:generic-api-key:254
