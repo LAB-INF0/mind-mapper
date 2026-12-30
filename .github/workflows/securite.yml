@@ -31,10 +31,13 @@ jobs:
       - name: Liste des versions installées
         run: pip freeze | grep -v '^mind-mapper-api' > ../requirements-installees.txt
       - run: pip install pip-audit
+      # CVE-2026-137940 (Pillow, ImageMath) : pas de version corrigée publiée au 30/12/2026, et
+      # ImageMath n'est pas utilisé (tests/test_dependances.py). À retirer avec Pillow 13.1.0,
+      # ici, dans ci.yml et dans osv-scanner.toml (qui porte la date de fin).
       - name: pip-audit, base PyPA
-        run: pip-audit -r ../requirements-installees.txt --no-deps --disable-pip --desc
+        run: pip-audit -r ../requirements-installees.txt --no-deps --disable-pip --desc --ignore-vuln CVE-2026-137940
       - name: pip-audit, base OSV
-        run: pip-audit -r ../requirements-installees.txt --no-deps --disable-pip --vulnerability-service osv --desc
+        run: pip-audit -r ../requirements-installees.txt --no-deps --disable-pip --vulnerability-service osv --desc --ignore-vuln CVE-2026-137940
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: requirements-installees, path: requirements-installees.txt, retention-days: 7 }
 
