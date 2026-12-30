@@ -37,7 +37,10 @@ jobs:
       - name: Analyse de sécurité du code (Bandit)
         run: bandit -q -r app
       - name: Vulnérabilités des dépendances
-        run: pip-audit --skip-editable
+        # CVE-2026-137940 (Pillow, ImageMath) : pas de version corrigée publiée au 30/12/2026, et
+        # ImageMath n'est pas utilisé (tests/test_dependances.py). À retirer avec Pillow 13.1.0,
+        # ici, dans securite.yml et dans osv-scanner.toml.
+        run: pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
   web:
     runs-on: ubuntu-latest

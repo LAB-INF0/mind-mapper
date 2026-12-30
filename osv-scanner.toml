@@ -1,0 +1,8 @@
+# Alertes OSV-Scanner mises de côté, vérifiées une par une. Lu par le job « OSV-Scanner » de
+# .github/workflows/securite.yml. Chaque entrée dit pourquoi l'application n'est pas exposée et
+# porte une date de fin : passé cette date, l'alerte revient et le scan du lundi repasse au rouge.
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9" # CVE-2026-137940
+effectiveUntil = 2027-03-01
+reason = "Pillow, division entière dans ImageMath : corrigé en 13.1.0, pas encore publiée. Ni l'application ni ses bibliothèques n'utilisent ImageMath (vérifié par api/tests/test_dependances.py)."

@@ -160,6 +160,8 @@ Dependabot propose chaque semaine les mises à jour des bibliothèques Python et
 
 Les versions minimales des bibliothèques sensibles (Starlette, h11, cryptography, pypdf, Pillow, fontTools) sont fixées au-dessus des derniers correctifs de sécurité connus. Même avec un vieux cache pip, l'installation ne peut pas retomber sur une version vulnérable.
 
+Il arrive qu'une faille soit annoncée avant que la version corrigée soit publiée. L'alerte n'est alors mise de côté que si Mind Mapper n'utilise pas la fonction touchée, avec la raison écrite à côté et une date de fin dans `osv-scanner.toml`. C'est le cas depuis le 30 décembre 2026 de CVE-2026-137940 : elle touche le module `ImageMath` de Pillow, dont ni l'application ni ses bibliothèques ne se servent, et sera corrigée dans Pillow 13.1.0. Un test vérifie que ce module reste inutilisé.
+
 Pour vérifier un serveur déjà installé :
 
 ```
